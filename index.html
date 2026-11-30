@@ -153,6 +153,7 @@
                 <!-- روابط سطح المكتب -->
                 <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-slateMid">
                     <a href="#services" class="hover:text-bronzeDark transition">خدماتنا</a>
+                    <a href="#furniture" class="hover:text-bronzeDark transition">الفرش والعفش</a>
                     <a href="#installments" class="hover:text-bronzeDark transition">التقسيط</a>
                     <a href="#calculator" class="hover:text-bronzeDark transition">الباقات والأسعار</a>
                     <a href="#portfolio" class="hover:text-bronzeDark transition">أعمالنا</a>
@@ -208,6 +209,7 @@
         <!-- قائمة الموبايل المنسدلة -->
         <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-warmBorder px-4 pt-2 pb-4 space-y-1.5 shadow-md">
             <a href="#services" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-bold text-slateDark hover:bg-warmBg">خدماتنا</a>
+            <a href="#furniture" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-bold text-slateDark hover:bg-warmBg">الفرش والعفش</a>
             <a href="#installments" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-bold text-slateDark hover:bg-warmBg">عرض التقسيط</a>
             <a href="#calculator" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-bold text-slateDark hover:bg-warmBg">الباقات والأسعار</a>
             <a href="#portfolio" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-bold text-slateDark hover:bg-warmBg">معرض أعمالنا</a>
@@ -392,9 +394,7 @@
                                 أثاث عملي وشيك يناسب مساحة شاليهك ويعبّر عن ذوقك. شوف اختيارات الفرش وابعتلنا القطع اللي عجبتك على الواتساب.
                             </p>
                         </div>
-                        <a href="https://wa.me/201099388685?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A8%D8%A7%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D9%81%D8%B1%D8%B4"
-                           target="_blank"
-                           rel="noopener noreferrer"
+                        <a href="#furniture"
                            class="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-slateDark hover:text-bronzeDark transition">
                             <span>اختار فرش وحدتك</span>
                             <span>↖</span>
@@ -423,6 +423,43 @@
                             <span>↖</span>
                         </a>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== القسم 3.5: كتالوج الفرش والعفش التفاعلي (اختار من عفشنا) ==================== -->
+        <section id="furniture" class="py-14 sm:py-20 bg-iceBg/75 border-t border-warmBorder">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+                    <div class="max-w-2xl">
+                        <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                            <span class="text-xs font-extrabold text-bronzeDark">بند العفش</span>
+                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-warmBorder text-xs font-extrabold text-slateDark shadow-sm">
+                                <span class="w-2 h-2 rounded-full bg-bronze"></span>
+                                اختار اللي عجبك
+                            </span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-black text-slateDark leading-tight">
+                            اختار من عفشنا.
+                            <span class="block mt-1">ونكمّل عليه.</span>
+                        </h2>
+                        <p class="mt-3 text-sm sm:text-base text-slateMid/85 leading-relaxed">
+                            كل الصور دي من نماذج شغل بُنيان. دوس على أي قطعة عشان تختارها، وبعدها ابعتلنا اللي عجبك على واتساب بضغطة واحدة ونقولك المتاح والمقاسات.
+                        </p>
+                    </div>
+
+                    <!-- أزرار تصفية الأقسام -->
+                    <div id="furnitureFilterTabs" class="flex flex-wrap items-center gap-2">
+                        <button type="button" data-furn-cat="all" class="furn-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-slateDark text-white shadow-sm transition">الكل (16)</button>
+                        <button type="button" data-furn-cat="sofas" class="furn-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slateDark border border-warmBorder hover:border-bronze transition">كنبات وريسبشن</button>
+                        <button type="button" data-furn-cat="bedrooms" class="furn-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slateDark border border-warmBorder hover:border-bronze transition">غرف نوم وأطفال</button>
+                        <button type="button" data-furn-cat="kitchens" class="furn-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slateDark border border-warmBorder hover:border-bronze transition">مطابخ</button>
+                    </div>
+                </div>
+
+                <!-- حاوية عرض أقسام وقطع العفش -->
+                <div id="furnitureCatalogContainer" class="space-y-12">
+                    <!-- يتم توليد القطع ديناميكياً -->
                 </div>
             </div>
         </section>
@@ -493,6 +530,118 @@
                         <span>شوف الباقات</span>
                         <span>↖</span>
                     </a>
+                </div>
+
+                <!-- بانر العرض الخاص (بُنيان للتشطيب والفرش) -->
+                <div class="mt-9 rounded-[28px] overflow-hidden bg-gradient-to-br from-slateDeep via-slateDark to-slateDeep text-white border border-bronze/40 shadow-2xl">
+                    <!-- الجزء العلوي -->
+                    <div class="relative px-6 pt-7 pb-6 sm:px-8 border-b border-white/10 bg-gradient-to-l from-bronze/15 via-transparent to-transparent">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 border border-bronze/40 text-bronze flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-base font-black text-white leading-none">BONYAN • بُنيان</div>
+                                    <div class="text-[11px] font-bold text-bronze mt-0.5">FINISHING &amp; FURNISHING</div>
+                                </div>
+                            </div>
+                            <span class="px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-extrabold text-bronze">
+                                Golf Porto Marina — الساحل الشمالي
+                            </span>
+                        </div>
+
+                        <div class="text-center space-y-2">
+                            <span class="inline-block px-5 py-1.5 rounded-full bg-bronze text-slateDeep font-black text-sm sm:text-base shadow">
+                                عرض خاص من بُنيان
+                            </span>
+                            <h3 class="text-xl sm:text-2xl font-black text-white">
+                                على كل الباقات وكل المساحات — تشطيب وفرش كامل بأحسن سعر في الماركت
+                            </h3>
+                        </div>
+
+                        <!-- شريط التقسيط البارز -->
+                        <div class="mt-6 grid grid-cols-1 md:grid-cols-12 gap-3.5 items-stretch">
+                            <div class="md:col-span-8 bg-white/10 backdrop-blur-sm border border-bronze/40 rounded-2xl p-4 sm:p-5 flex items-center justify-center gap-4 text-center sm:text-right">
+                                <div class="text-4xl sm:text-5xl font-black text-bronze leading-none shrink-0">6</div>
+                                <div>
+                                    <div class="text-xs font-bold text-white/80">قسّط المبلغ بالكامل على</div>
+                                    <div class="text-xl sm:text-2xl font-black text-white leading-tight">أشهر بدون فوائد</div>
+                                </div>
+                            </div>
+                            <div class="md:col-span-4 bg-gradient-to-br from-amber-500 to-bronzeDark rounded-2xl p-4 flex flex-col items-center justify-center text-center shadow-lg">
+                                <span class="text-lg sm:text-xl font-black text-white leading-tight">سعر ممتاز</span>
+                                <span class="text-xs font-extrabold text-white/90 mt-1">لفترة محدودة</span>
+                            </div>
+                        </div>
+
+                        <!-- بطاقتا الضمان داخل البانر -->
+                        <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div class="bg-slateDeep/70 border border-bronze/35 rounded-2xl p-4 text-center">
+                                <div class="text-base sm:text-lg font-black text-bronze">ضمان التشطيب سنة كاملة</div>
+                                <div class="text-xs text-white/75 mt-1">بعد التسليم بعقد رسمي واضح</div>
+                            </div>
+                            <div class="bg-slateDeep/70 border border-bronze/35 rounded-2xl p-4 text-center">
+                                <div class="text-base sm:text-lg font-black text-bronze">ضمان الفرش 5 سنوات</div>
+                                <div class="text-xs text-white/75 mt-1">راحة واطمئنان لسنوات طويلة</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الشريط السفلي للبانر -->
+                    <div class="px-6 py-4 sm:px-8 bg-slateDeep/90 flex flex-wrap items-center justify-between gap-3 text-xs">
+                        <div class="flex flex-wrap items-center gap-3 text-white/85 font-bold">
+                            <span>✦ خامات عالية الجودة</span>
+                            <span>✦ تصميمات عصرية</span>
+                            <span>✦ تنفيذ احترافي</span>
+                            <span>✦ تشطيب وفرش على المفتاح</span>
+                        </div>
+                        <a href="https://wa.me/201099388685?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%20%D9%85%D9%86%20%D8%A8%D9%8F%D9%86%D9%8A%D8%A7%D9%86"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-bronze hover:bg-bronzeDark text-slateDeep font-black transition">
+                            <span>اسأل عن العروض:</span>
+                            <span dir="ltr">0109 938 8685</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== القسم 4.5: تحميل البروشور التعريفي (PDF) ==================== -->
+        <section id="brochure" class="py-12 sm:py-16 bg-warmBg border-b border-warmBorder">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-[28px] border border-warmBorder shadow-sm p-8 sm:p-12 text-center space-y-5">
+                    <div class="w-14 h-14 rounded-2xl bg-bronzeSoft border border-bronze/30 text-bronzeDark flex items-center justify-center mx-auto">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <h3 class="text-base sm:text-xl font-extrabold text-slateDark">
+                            كل حاجة عنا في ملف واحد — البروشور التعريفي (14 صفحة)
+                        </h3>
+                        <p class="text-xs sm:text-sm font-semibold text-slateMid/80">
+                            نبذة عن شركة بُنيان وخدماتنا وباقات التشطيب والفرش وتصميمات الوحدات
+                        </p>
+                    </div>
+
+                    <div class="pt-1">
+                        <a id="downloadBrochureBtn"
+                           href="bonyan_brochure.pdf"
+                           download="بروشور-بنيان.pdf"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-slateDark hover:bg-slateMid text-white font-extrabold text-sm sm:text-base shadow-md transition transform hover:-translate-y-0.5">
+                            <svg class="w-5 h-5 text-bronze shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                            </svg>
+                            <span>حمّل البروشور (PDF)</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1019,6 +1168,28 @@
         </a>
     </div>
 
+    <!-- ==================== شريط اختيارات العفش العائم ==================== -->
+    <div id="furnitureSelectionBar" class="hidden fixed bottom-5 right-4 left-20 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-40 max-w-xl w-auto sm:w-full bg-slateDark text-white rounded-2xl p-3.5 sm:px-5 sm:py-3.5 shadow-2xl border border-bronze/40 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+            <span id="selectedFurnitureCountBadge" class="w-7 h-7 rounded-xl bg-bronze text-white text-xs font-black flex items-center justify-center shrink-0">0</span>
+            <div>
+                <div class="text-xs sm:text-sm font-extrabold leading-tight">قطع عفش مختارة</div>
+                <div id="selectedFurniturePreview" class="text-[11px] text-white/70 max-w-[160px] sm:max-w-[230px] truncate">اضغط لإرسال اختياراتك</div>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <button id="clearFurnitureSelectionBtn" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white/85 transition">
+                مسح
+            </button>
+            <button id="sendFurnitureWhatsAppBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-extrabold transition shadow-sm">
+                <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.031 2C6.51 2 2.018 6.492 2.018 12.013c0 1.765.461 3.488 1.337 5.004L2 22l5.115-1.341a9.973 9.973 0 004.916 1.292h.004c5.52 0 10.013-4.492 10.013-10.013C22.048 6.492 17.551 2 12.031 2zm5.817 14.23c-.245.69-1.43 1.318-1.976 1.4-.503.076-1.156.108-1.868-.118-.434-.138-.99-.322-1.703-.63-2.996-1.294-4.952-4.316-5.102-4.516-.15-.2-1.218-1.622-1.218-3.095 0-1.473.77-2.196 1.044-2.495.274-.3.597-.374.796-.374.2 0 .398.002.573.01.184.009.43-.07.673.514.249.6.847 2.067.921 2.217.075.15.125.324.025.524-.1.2-.15.324-.3.499-.15.174-.315.39-.449.524-.15.15-.306.312-.131.612.174.3.776 1.281 1.667 2.076 1.147 1.023 2.114 1.34 2.413 1.49.3.15.474.125.648-.075.175-.2.747-.873.946-1.173.2-.3.399-.25.673-.15.274.1 1.743.823 2.042.973.3.15.498.225.573.35.075.124.075.723-.17 1.413z"/>
+                </svg>
+                <span>ابعت اختياراتك واتساب</span>
+            </button>
+        </div>
+    </div>
+
     <!-- ==================== التذييل (Footer) ==================== -->
     <footer class="bg-slateDeep text-white/80 border-t border-white/10">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -1045,6 +1216,7 @@
                     <ul class="space-y-2 text-sm text-white/70">
                         <li><a href="#services" class="hover:text-bronze transition">خدماتنا</a></li>
                         <li><a href="#installments" class="hover:text-bronze transition">عرض التقسيط</a></li>
+                        <li><a href="#brochure" class="hover:text-bronze transition">تحميل البروشور (PDF)</a></li>
                         <li><a href="#calculator" class="hover:text-bronze transition">الباقات والأسعار</a></li>
                         <li><a href="#portfolio" class="hover:text-bronze transition">معرض أعمالنا</a></li>
                         <li><a href="#tracker" class="hover:text-bronze transition">متابعة شاليهك</a></li>
@@ -2281,6 +2453,253 @@
             `).join('');
         }
 
+
+        /* =========================================================================
+           6.5 كتالوج الفرش والعفش التفاعلي (اختار من عفشنا)
+           ========================================================================= */
+        const FURNITURE_CATEGORIES = [
+            {
+                id: 'sofas',
+                title: 'كنبات وريسبشن',
+                items: [
+                    {
+                        id: 'sofa-1',
+                        title: 'كنبة زاوية رمادي',
+                        desc: 'قماش مبطّن بمساند خشب',
+                        img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=80'
+                    },
+                    {
+                        id: 'sofa-2',
+                        title: 'كنبة سرير بيك',
+                        desc: 'بفتحة تخزين وسرير مدمج',
+                        img: 'https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=900&q=80'
+                    },
+                    {
+                        id: 'sofa-3',
+                        title: 'كنبة أخضر بخزن',
+                        desc: 'كنبة سرير بأدراج تخزين تحت',
+                        img: 'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=900&q=80'
+                    },
+                    {
+                        id: 'sofa-4',
+                        title: 'ركنة بني بترابيزة',
+                        desc: 'كنبة زاوية بمخدات وترابيزة خشب',
+                        img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80'
+                    },
+                    {
+                        id: 'sofa-5',
+                        title: 'ركنة بيج بمسند خشب',
+                        desc: 'بأرفف ومكان أكواب في المسند',
+                        img: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80'
+                    },
+                    {
+                        id: 'sofa-6',
+                        title: 'ركنة كريمي بمخاد زبرة',
+                        desc: 'مسند خشب ومخاد أبيض وأسود',
+                        img: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80'
+                    }
+                ]
+            },
+            {
+                id: 'bedrooms',
+                title: 'غرف نوم وأطفال',
+                items: [
+                    {
+                        id: 'bed-1',
+                        title: 'أوضة نوم خشب فاتح',
+                        desc: 'دولاب لآخر السقف مع أدراج تخزين',
+                        img: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=80'
+                    },
+                    {
+                        id: 'bed-2',
+                        title: 'أوضة نومتين نيود',
+                        desc: 'إضاءة مخفية ومكتب مذاكرة',
+                        img: 'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=80'
+                    },
+                    {
+                        id: 'bed-3',
+                        title: 'أوضة نوم رمادي',
+                        desc: 'دولاب وتخزين وسرير بخشب طبيعي',
+                        img: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80'
+                    },
+                    {
+                        id: 'bed-4',
+                        title: 'أوضة أطفال سرير دورين',
+                        desc: 'خشب أبيض قوي مع دولاب مبطّن',
+                        img: 'https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=900&q=80'
+                    },
+                    {
+                        id: 'bed-5',
+                        title: 'أوضة سريرين بظهر بيج',
+                        desc: 'ظهر مبطّن مع إضاءة مخفية وستائر',
+                        img: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=900&q=80'
+                    },
+                    {
+                        id: 'bed-6',
+                        title: 'أوضة سريرين أبيض وكحلي',
+                        desc: 'خزائن فوق السراير وأدراج في النص',
+                        img: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=900&q=80'
+                    },
+                    {
+                        id: 'bed-7',
+                        title: 'تسريحة بمراية دايرة',
+                        desc: 'خشب بني وكريمي بأدراج تخزين',
+                        img: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=900&q=80'
+                    }
+                ]
+            },
+            {
+                id: 'kitchens',
+                title: 'مطابخ',
+                items: [
+                    {
+                        id: 'kit-1',
+                        title: 'مطبخ ستوديو',
+                        desc: 'وحدات علوية وسفلية مع ميكروويف',
+                        img: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80'
+                    },
+                    {
+                        id: 'kit-2',
+                        title: 'مطبخ أبيض كامل',
+                        desc: 'وحدات علوية وسفلية مع ميكروويف وغسالة',
+                        img: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=900&q=80'
+                    },
+                    {
+                        id: 'kit-3',
+                        title: 'مطبخ كامل بأجهزة',
+                        desc: 'ثلاجة وغسالة ووحدات علوية وسفلية',
+                        img: 'https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=900&q=80'
+                    }
+                ]
+            }
+        ];
+
+        let activeFurnitureCategory = 'all';
+        const selectedFurnitureIds = new Set();
+
+        function getAllFurnitureItems() {
+            return FURNITURE_CATEGORIES.flatMap(cat => cat.items.map(item => ({ ...item, catTitle: cat.title })));
+        }
+
+        function updateFurnitureSelectionBar() {
+            const bar = document.getElementById('furnitureSelectionBar');
+            const countBadge = document.getElementById('selectedFurnitureCountBadge');
+            const preview = document.getElementById('selectedFurniturePreview');
+
+            const count = selectedFurnitureIds.size;
+            if (count === 0) {
+                bar.classList.add('hidden');
+                return;
+            }
+
+            const allItems = getAllFurnitureItems();
+            const chosenNames = allItems.filter(i => selectedFurnitureIds.has(i.id)).map(i => i.title);
+
+            countBadge.textContent = count;
+            preview.textContent = chosenNames.join(' • ');
+            bar.classList.remove('hidden');
+        }
+
+        function renderFurnitureCatalog() {
+            const container = document.getElementById('furnitureCatalogContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const visibleCategories = activeFurnitureCategory === 'all'
+                ? FURNITURE_CATEGORIES
+                : FURNITURE_CATEGORIES.filter(c => c.id === activeFurnitureCategory);
+
+            visibleCategories.forEach((cat) => {
+                const groupEl = document.createElement('div');
+                groupEl.className = 'space-y-5';
+                groupEl.innerHTML = `
+                    <div class="flex items-center justify-between gap-3 border-b border-warmBorder pb-3">
+                        <h3 class="text-xl sm:text-2xl font-black text-slateDark">${escapeHtml(cat.title)}</h3>
+                        <span class="text-xs font-bold text-slateMid/75 bg-white px-3 py-1 rounded-full border border-warmBorder">${cat.items.length} قطع</span>
+                    </div>
+                `;
+
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5';
+
+                cat.items.forEach((item) => {
+                    const isSelected = selectedFurnitureIds.has(item.id);
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = `group text-right bg-white rounded-[26px] overflow-hidden border-2 transition-all duration-200 flex flex-col shadow-sm hover:shadow-md ${
+                        isSelected ? 'border-bronze ring-2 ring-bronze/25' : 'border-warmBorder hover:border-bronze/60'
+                    }`;
+
+                    card.addEventListener('click', () => {
+                        if (selectedFurnitureIds.has(item.id)) {
+                            selectedFurnitureIds.delete(item.id);
+                        } else {
+                            selectedFurnitureIds.add(item.id);
+                        }
+                        renderFurnitureCatalog();
+                        updateFurnitureSelectionBar();
+                    });
+
+                    card.innerHTML = `
+                        <div class="relative w-full aspect-[4/3] bg-slateDeep/10 overflow-hidden">
+                            <img
+                                src="${item.img}"
+                                alt="${escapeHtml(item.title)}"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80';"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                            >
+                            <div class="absolute top-3.5 left-3.5 w-7 h-7 rounded-lg border-2 flex items-center justify-center shadow-md transition ${
+                                isSelected ? 'bg-slateDark border-slateDark text-bronze' : 'bg-white/95 border-white text-transparent'
+                            }">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="p-4 sm:p-5 w-full">
+                            <h4 class="text-base sm:text-lg font-extrabold text-slateDark leading-snug">${escapeHtml(item.title)}</h4>
+                            <p class="text-xs sm:text-sm text-slateMid/75 mt-1">${escapeHtml(item.desc)}</p>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+
+                groupEl.appendChild(grid);
+                container.appendChild(groupEl);
+            });
+        }
+
+        function bindFurnitureEvents() {
+            document.querySelectorAll('.furn-tab-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    activeFurnitureCategory = btn.getAttribute('data-furn-cat') || 'all';
+                    document.querySelectorAll('.furn-tab-btn').forEach((b) => {
+                        const isActive = b === btn;
+                        b.className = isActive
+                            ? 'furn-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-slateDark text-white shadow-sm transition'
+                            : 'furn-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slateDark border border-warmBorder hover:border-bronze transition';
+                    });
+                    renderFurnitureCatalog();
+                });
+            });
+
+            document.getElementById('clearFurnitureSelectionBtn').addEventListener('click', () => {
+                selectedFurnitureIds.clear();
+                renderFurnitureCatalog();
+                updateFurnitureSelectionBar();
+            });
+
+            document.getElementById('sendFurnitureWhatsAppBtn').addEventListener('click', () => {
+                if (selectedFurnitureIds.size === 0) return;
+                const allItems = getAllFurnitureItems();
+                const chosen = allItems.filter(i => selectedFurnitureIds.has(i.id));
+                const lines = chosen.map((item, idx) => `${idx + 1}. ${item.title} (${item.catTitle})`).join('\n');
+                const msg = `السلام عليكم، دي قطع العفش اللي عجبتني من موقع بُنيان وعايز أعرف المتاح والمقاسات والأسعار:\n${lines}`;
+                window.open(`https://wa.me/201099388685?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+            });
+        }
+
         /* =========================================================================
            7. متابعة الشاليه (Live Tracker)
            ========================================================================= */
@@ -3351,6 +3770,8 @@
             renderChaletAreas();
             renderPackages();
             updateCalculatorSummary();
+            renderFurnitureCatalog();
+            bindFurnitureEvents();
             bindEvents();
             startCloudSync();
         });
