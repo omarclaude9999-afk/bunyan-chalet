@@ -613,53 +613,83 @@
                     </a>
                 </div>
 
-                <!-- جولة فيديو حقيقية لوحدة تم تسليمها في بورتو جولف مارينا -->
-                <div class="mb-8 bg-slateDeep/80 rounded-[28px] border border-white/15 p-4 sm:p-6">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                        <div class="lg:col-span-5">
-                            <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-black aspect-[9/14] sm:aspect-[4/5] max-h-[440px] mx-auto">
+                <!-- مقارنة فيديو حقيقية: قبل وبعد التسليم (Before & After) -->
+                <div class="mb-10 bg-slateDeep/80 rounded-[28px] border border-white/15 p-5 sm:p-7">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                        <div>
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-bronze/20 text-bronze text-xs font-extrabold">
+                                مقارنة حقيقية على الطبيعة — بورتو جولف مارينا
+                            </span>
+                            <h3 class="mt-2 text-2xl sm:text-3xl font-black text-white">
+                                شوف الفرق: قبل الفرش والتقفيل vs بعد التسليم على المفتاح
+                            </h3>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- فيديو قبل (Before / Previous) -->
+                        <div class="bg-white/5 border border-white/10 rounded-3xl p-4 flex flex-col gap-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/35 text-amber-300 text-xs font-extrabold">
+                                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                                    BEFORE • قبل الفرش والتسليم
+                                </span>
+                                <span class="text-xs font-bold text-white/60">مرحلة التشطيب والتقفيل</span>
+                            </div>
+
+                            <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-black aspect-[9/14] sm:aspect-[4/5] max-h-[460px] w-full">
                                 <video
-                                    id="chaletTourVideo"
+                                    id="beforeChaletVideo"
+                                    controls
+                                    playsinline
+                                    preload="metadata"
+                                    poster="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80"
+                                    class="w-full h-full object-cover"
+                                >
+                                    <source src="before.mov" type="video/quicktime">
+                                    <source src="before.mov" type="video/mp4">
+                                    <source src="before.mp4" type="video/mp4">
+                                </video>
+                            </div>
+
+                            <div class="space-y-1.5 text-right px-1">
+                                <h4 class="text-base font-extrabold text-white">مرحلة التقفيل قبل الفرش النهائي</h4>
+                                <p class="text-xs sm:text-sm text-white/75 leading-relaxed">
+                                    الشاليه أثناء التقفيل النهائي: أرضيات بورسلين لامع، إضاءة ليد بروفايل واسبوتات، أبواب ألوميتال PS، بديل الخشب، وتجهيز المطبخ والأجهزة قبل الفك والفرش.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- فيديو بعد (After) -->
+                        <div class="bg-white/5 border border-emerald-400/25 rounded-3xl p-4 flex flex-col gap-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                    AFTER • بعد الفرش والتسليم
+                                </span>
+                                <span class="text-xs font-bold text-emerald-300/90">جاهز للسكن على المفتاح</span>
+                            </div>
+
+                            <div class="relative rounded-2xl overflow-hidden border border-emerald-400/25 bg-black aspect-[9/14] sm:aspect-[4/5] max-h-[460px] w-full">
+                                <video
+                                    id="afterChaletVideo"
                                     controls
                                     playsinline
                                     preload="metadata"
                                     poster="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"
                                     class="w-full h-full object-cover"
                                 >
-                                    <source src="tour.mp4" type="video/mp4">
+                                    <source src="after.mov" type="video/quicktime">
+                                    <source src="after.mov" type="video/mp4">
+                                    <source src="after.mp4" type="video/mp4">
                                 </video>
-                                <div class="absolute top-3 right-3 pointer-events-none px-3 py-1 rounded-full bg-slateDeep/80 backdrop-blur-md border border-white/20 text-[11px] font-extrabold text-bronze">
-                                    جولة حقيقية على الطبيعة
-                                </div>
                             </div>
-                        </div>
-                        <div class="lg:col-span-7 space-y-4 text-right">
-                            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-bronze/20 text-bronze text-xs font-extrabold">
-                                تشطيب وفرش كامل — بورتو جولف مارينا
-                            </span>
-                            <h3 class="text-2xl sm:text-3xl font-black text-white leading-snug">
-                                شاليه تم تسليمه على المفتاح بإطلالة حمام السباحة والأكوا بارك
-                            </h3>
-                            <p class="text-sm text-white/75 leading-relaxed">
-                                نموذج حقيقي لجودة التنفيذ والتقفيل النهائي: أرضيات سيراميك كليوباترا ليزر كت لامع، أسقف جبس بورد فلات مع إضاءة ليد بروفايل واسبوتات، مطبخ أمريكي بكونتر جرانيت، حمام متكامل بمراية ليد وشاور، غرف نوم مفروشة بالكامل، وباب بلكونة ألوميتال PS.
-                            </p>
-                            <div class="grid grid-cols-2 gap-3 pt-1">
-                                <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
-                                    <div class="text-xs text-bronze font-bold">الإضاءة والأسقف</div>
-                                    <div class="text-xs sm:text-sm font-extrabold text-white mt-1">ليد بروفايل + اسبوتات + جبس فلات</div>
-                                </div>
-                                <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
-                                    <div class="text-xs text-bronze font-bold">الأرضيات والتقفيل</div>
-                                    <div class="text-xs sm:text-sm font-extrabold text-white mt-1">كليوباترا ليزر كت + ألوميتال PS</div>
-                                </div>
-                                <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
-                                    <div class="text-xs text-bronze font-bold">المطبخ والحمام</div>
-                                    <div class="text-xs sm:text-sm font-extrabold text-white mt-1">مطبخ أمريكي + مراية ليد وإيديال ستاندرد</div>
-                                </div>
-                                <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
-                                    <div class="text-xs text-bronze font-bold">الغرف والفرش</div>
-                                    <div class="text-xs sm:text-sm font-extrabold text-white mt-1">غرف نوم كاملة + كنبة سرير بالريسبشن</div>
-                                </div>
+
+                            <div class="space-y-1.5 text-right px-1">
+                                <h4 class="text-base font-extrabold text-white">الشاليه بعد الفرش والتسليم على المفتاح</h4>
+                                <p class="text-xs sm:text-sm text-white/75 leading-relaxed">
+                                    النتيجة النهائية الكاملة: ريسبشن ومطبخ أمريكي بالبار والأجهزة، غرف نوم مفروشة بالكامل بدواليب خشب وإضاءة ليد، ستائر فندقية، وحمام متكامل جاهز للاستخدام.
+                                </p>
                             </div>
                         </div>
                     </div>
