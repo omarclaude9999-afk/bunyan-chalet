@@ -1288,49 +1288,36 @@
                 </svg>
             </div>
 
-            <h3 class="text-xl font-extrabold text-slateDark">لوحة الإدارة</h3>
-            <p class="text-xs text-slateMid/75 mt-1">سجّل الدخول بالرمز السريع أو بالإيميل وكلمة المرور لإدارة الشاليهات والطلبات.</p>
+            <h3 class="text-xl font-extrabold text-slateDark">تسجيل دخول الإدارة</h3>
+            <p class="text-xs text-slateMid/75 mt-1 mb-5">مخصص لمسؤولي منصة بُنيان فقط. أدخل بيانات حساب الإدارة للمتابعة.</p>
 
-            <div class="grid grid-cols-2 gap-2 bg-warmBg p-1 rounded-xl border border-warmBorder mt-4 mb-4">
-                <button id="adminModePinBtn" type="button" class="py-2 rounded-lg text-xs font-extrabold bg-white text-slateDark shadow-sm transition">رمز الدخول السريع</button>
-                <button id="adminModeEmailBtn" type="button" class="py-2 rounded-lg text-xs font-bold text-slateMid hover:text-slateDark transition">إيميل وكلمة مرور</button>
-            </div>
-
-            <form id="adminLoginForm" class="space-y-4">
-                <div id="adminPinGroup">
-                    <label for="adminPasscodeInput" class="block text-xs font-bold text-slateDark mb-1.5">رمز الدخول (PIN)</label>
-                    <input
-                        type="password"
-                        id="adminPasscodeInput"
-                        placeholder="1234"
-                        dir="ltr"
-                        class="w-full px-4 py-3 text-center tracking-[0.4em] text-lg font-extrabold rounded-xl bg-warmBg border border-warmBorder focus:border-bronze focus:bg-white focus:outline-none text-slateDark"
-                    >
-                </div>
-
-                <div id="adminEmailGroup" class="hidden space-y-3">
+            <form id="adminLoginForm" class="space-y-4" autocomplete="off">
+                <div class="space-y-3.5">
                     <div>
-                        <label for="adminEmailInput" class="block text-xs font-bold text-slateDark mb-1">البريد الإلكتروني للإدارة</label>
-                        <input type="email" id="adminEmailInput" dir="ltr" placeholder="admin@bunyan.com" class="w-full px-4 py-2.5 rounded-xl bg-warmBg border border-warmBorder focus:border-bronze focus:bg-white focus:outline-none text-sm font-semibold text-slateDark text-right">
+                        <label for="adminEmailInput" class="block text-xs font-bold text-slateDark mb-1.5">البريد الإلكتروني للإدارة</label>
+                        <input type="email" id="adminEmailInput" required dir="ltr" placeholder="name@company.com" class="w-full px-4 py-3 rounded-xl bg-warmBg border border-warmBorder focus:border-bronze focus:bg-white focus:outline-none text-sm font-semibold text-slateDark text-right">
                     </div>
                     <div>
-                        <label for="adminPasswordInput" class="block text-xs font-bold text-slateDark mb-1">كلمة المرور</label>
-                        <input type="password" id="adminPasswordInput" dir="ltr" placeholder="••••••" class="w-full px-4 py-2.5 rounded-xl bg-warmBg border border-warmBorder focus:border-bronze focus:bg-white focus:outline-none text-sm font-semibold text-slateDark text-right">
+                        <label for="adminPasswordInput" class="block text-xs font-bold text-slateDark mb-1.5">كلمة المرور</label>
+                        <div class="relative">
+                            <input type="password" id="adminPasswordInput" required dir="ltr" placeholder="••••••••••••" class="w-full px-4 py-3 pl-11 rounded-xl bg-warmBg border border-warmBorder focus:border-bronze focus:bg-white focus:outline-none text-sm font-semibold text-slateDark text-right">
+                            <button id="toggleAdminPassBtn" type="button" aria-label="إظهار أو إخفاء كلمة المرور" class="absolute inset-y-0 left-0 px-3.5 flex items-center text-slateMid/70 hover:text-slateDark transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
-                <div id="adminLoginError" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-xl py-2 px-3 text-center">
-                    بيانات الدخول غير صحيحة، حاول مرة أخرى.
+                <div id="adminLoginError" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-xl py-2.5 px-3 text-center">
+                    البريد الإلكتروني أو كلمة المرور غير صحيحة.
                 </div>
 
-                <button type="submit" class="w-full py-3 rounded-xl bg-slateDark hover:bg-slateMid text-white font-bold text-sm transition">
-                    دخول للوحة التحكم
+                <button id="adminLoginSubmitBtn" type="submit" class="w-full py-3.5 rounded-xl bg-slateDark hover:bg-slateMid text-white font-extrabold text-sm transition shadow-sm">
+                    تسجيل الدخول للوحة التحكم
                 </button>
-
-                <div class="text-[11px] text-center text-slateMid/80 bg-bronzeSoft/80 border border-bronze/25 rounded-xl py-2.5 px-3 space-y-1">
-                    <div>الرمز السريع: <strong class="text-slateDark font-extrabold">1234</strong></div>
-                    <div>أو الإيميل: <strong dir="ltr" class="text-slateDark">admin@bunyan.com</strong> / كلمة المرور: <strong class="text-slateDark">123456</strong></div>
-                </div>
             </form>
         </div>
 
@@ -1661,11 +1648,16 @@
         /* =========================================================================
            2. الثوابت وبيانات الشاليهات والباقات والمراحل الستة
            ========================================================================= */
-        const ADMIN_CREDENTIALS = {
-            pin: '1234',
-            email: 'admin@bunyan.com',
-            password: '123456'
+        const ADMIN_AUTH_HASHES = {
+            emailHash: '5f483b2dcb32797f2c3b7dfc468aafae4ec1872dd4140b64dd1379d22f3daba1',
+            passwordHash: 'f943a15c1403c98d8e8ec9516fdd14a944b21ff3744e185677e857c591c199f4'
         };
+
+        async function sha256Hex(str) {
+            const data = new TextEncoder().encode(str);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
 
         const STAGE_NAMES = [
             'تأسيس الكهرباء',
@@ -1818,7 +1810,6 @@
 
         let currentUser = null;
         let isAdminAuthenticated = false;
-        let adminLoginMode = 'pin';
         let selectedAdminUnitCode = null;
         let pendingConfirmAction = null;
         let toastTimer = null;
@@ -2788,12 +2779,11 @@
                 document.getElementById('adminLoginCard').classList.remove('hidden');
                 document.getElementById('adminDashboardPanel').classList.add('hidden');
                 document.getElementById('adminLoginError').classList.add('hidden');
-                document.getElementById('adminPasscodeInput').value = '';
                 document.getElementById('adminEmailInput').value = '';
                 document.getElementById('adminPasswordInput').value = '';
+                document.getElementById('adminPasswordInput').type = 'password';
                 setTimeout(() => {
-                    if (adminLoginMode === 'pin') document.getElementById('adminPasscodeInput').focus();
-                    else document.getElementById('adminEmailInput').focus();
+                    document.getElementById('adminEmailInput').focus();
                 }, 50);
             }
         }
@@ -2803,24 +2793,7 @@
             document.body.style.overflow = '';
         }
 
-        function switchAdminLoginMode(mode) {
-            adminLoginMode = mode;
-            const pinBtn = document.getElementById('adminModePinBtn');
-            const emailBtn = document.getElementById('adminModeEmailBtn');
-            document.getElementById('adminLoginError').classList.add('hidden');
 
-            if (mode === 'pin') {
-                document.getElementById('adminPinGroup').classList.remove('hidden');
-                document.getElementById('adminEmailGroup').classList.add('hidden');
-                pinBtn.className = 'py-2 rounded-lg text-xs font-extrabold bg-white text-slateDark shadow-sm transition';
-                emailBtn.className = 'py-2 rounded-lg text-xs font-bold text-slateMid hover:text-slateDark transition';
-            } else {
-                document.getElementById('adminPinGroup').classList.add('hidden');
-                document.getElementById('adminEmailGroup').classList.remove('hidden');
-                emailBtn.className = 'py-2 rounded-lg text-xs font-extrabold bg-white text-slateDark shadow-sm transition';
-                pinBtn.className = 'py-2 rounded-lg text-xs font-bold text-slateMid hover:text-slateDark transition';
-            }
-        }
 
         function switchAdminTab(tab) {
             const tabs = {
@@ -3264,18 +3237,32 @@
             document.getElementById('openAdminBtn').addEventListener('click', openAdminOverlay);
             document.getElementById('closeAdminLoginBtn').addEventListener('click', closeAdminOverlay);
             document.getElementById('closeAdminPanelBtn').addEventListener('click', closeAdminOverlay);
-            document.getElementById('adminModePinBtn').addEventListener('click', () => switchAdminLoginMode('pin'));
-            document.getElementById('adminModeEmailBtn').addEventListener('click', () => switchAdminLoginMode('email'));
+            document.getElementById('toggleAdminPassBtn').addEventListener('click', () => {
+                const passInput = document.getElementById('adminPasswordInput');
+                passInput.type = passInput.type === 'password' ? 'text' : 'password';
+            });
 
-            document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+            document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
+                const submitBtn = document.getElementById('adminLoginSubmitBtn');
+                const enteredEmail = document.getElementById('adminEmailInput').value.trim().toLowerCase();
+                const enteredPass = document.getElementById('adminPasswordInput').value;
+
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'جاري التحقق...';
+
                 let isValid = false;
-                if (adminLoginMode === 'pin') {
-                    isValid = document.getElementById('adminPasscodeInput').value.trim() === ADMIN_CREDENTIALS.pin;
-                } else {
-                    const enteredEmail = document.getElementById('adminEmailInput').value.trim().toLowerCase();
-                    const enteredPass = document.getElementById('adminPasswordInput').value;
-                    isValid = (enteredEmail === ADMIN_CREDENTIALS.email && enteredPass === ADMIN_CREDENTIALS.password);
+                try {
+                    const [eHash, pHash] = await Promise.all([
+                        sha256Hex(enteredEmail),
+                        sha256Hex(enteredPass)
+                    ]);
+                    isValid = (eHash === ADMIN_AUTH_HASHES.emailHash && pHash === ADMIN_AUTH_HASHES.passwordHash);
+                } catch (err) {
+                    console.error('Auth hash error:', err);
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'تسجيل الدخول للوحة التحكم';
                 }
 
                 if (isValid) {
