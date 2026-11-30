@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بُنيان لتشطيب الشاليهات | حاسبة التكلفة ومتابعة الشاليه مباشرة</title>
+    <title>بُنيان لتشطيب الشاليهات | بورتو جولف مارينا — حاسبة التكلفة والمتابعة المباشرة</title>
 
     <!-- تحميل خط Cairo العربي من Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- تحميل Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- إعدادات الألوان المعمارية الفخمة والخطوط -->
+    <!-- إعدادات الألوان المعمارية الفخمة (كحلي ملكي + ذهبي دافئ + أزرق ثلجي ناعم) -->
     <script>
         tailwind.config = {
             theme: {
@@ -22,13 +22,15 @@
                         cairo: ['Cairo', 'sans-serif'],
                     },
                     colors: {
-                        warmBg: '#FAF8F5',
-                        slateDark: '#1C2536',
-                        slateMid: '#2D3A50',
-                        bronze: '#B88B58',
-                        bronzeDark: '#9A6F3E',
-                        bronzeSoft: '#F6EFE6',
-                        warmBorder: '#E7E1D7'
+                        warmBg: '#F3F7FB',
+                        iceBg: '#EBF2FA',
+                        slateDark: '#1A2E5A',
+                        slateDeep: '#132242',
+                        slateMid: '#334873',
+                        bronze: '#C89B54',
+                        bronzeDark: '#A67C37',
+                        bronzeSoft: '#F6F1E7',
+                        warmBorder: '#DCE5F0'
                     }
                 }
             }
@@ -39,8 +41,8 @@
     <style>
         body {
             font-family: 'Cairo', sans-serif;
-            background-color: #FAF8F5;
-            color: #1C2536;
+            background-color: #F3F7FB;
+            color: #1A2E5A;
         }
 
         input[type="range"] {
@@ -48,7 +50,7 @@
             appearance: none;
             height: 6px;
             border-radius: 9999px;
-            background: #E7E1D7;
+            background: #DCE5F0;
             outline: none;
         }
 
@@ -58,25 +60,25 @@
             width: 22px;
             height: 22px;
             border-radius: 50%;
-            background: #B88B58;
+            background: #C89B54;
             border: 3px solid #FFFFFF;
-            box-shadow: 0 2px 6px rgba(28, 37, 54, 0.25);
+            box-shadow: 0 2px 6px rgba(26, 46, 90, 0.25);
             cursor: pointer;
             transition: transform 0.15s ease, background-color 0.15s ease;
         }
 
         input[type="range"]::-webkit-slider-thumb:hover {
             transform: scale(1.1);
-            background: #9A6F3E;
+            background: #A67C37;
         }
 
         input[type="range"]::-moz-range-thumb {
             width: 22px;
             height: 22px;
             border-radius: 50%;
-            background: #B88B58;
+            background: #C89B54;
             border: 3px solid #FFFFFF;
-            box-shadow: 0 2px 6px rgba(28, 37, 54, 0.25);
+            box-shadow: 0 2px 6px rgba(26, 46, 90, 0.25);
             cursor: pointer;
         }
 
@@ -90,54 +92,72 @@
             width: 6px;
         }
         .custom-scroll::-webkit-scrollbar-track {
-            background: #FAF8F5;
+            background: #F3F7FB;
         }
         .custom-scroll::-webkit-scrollbar-thumb {
-            background: #D6CFC3;
+            background: #C5D3E3;
             border-radius: 9999px;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-bronze/20 selection:text-slateDark">
+<body class="antialiased selection:bg-bronze/25 selection:text-slateDark">
 
-    <!-- ==================== شريط حالة الاتصال السحابي العلوي ==================== -->
-    <div class="bg-slateDark text-white/90 border-b border-white/10">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div class="flex items-center gap-2">
-                <span id="topCloudPill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 font-bold">
+    <!-- ==================== الشريط العلوي (العرض الخاص + حالة الاتصال السحابي) ==================== -->
+    <div class="bg-slateDeep text-white/95 border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                <span class="inline-flex items-center gap-1.5 font-bold text-white/90">
+                    <svg class="w-4 h-4 text-bronze shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                    ضمان سنة كاملة بعد التسليم
+                </span>
+                <span class="hidden md:inline text-white/30">|</span>
+                <span class="hidden md:inline-flex items-center gap-1.5 font-semibold text-white/80">
+                    <svg class="w-4 h-4 text-bronze shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    عرض خاص: قسّط على 6 أشهر بدون فوائد — بأحسن سعر في الماركت
+                </span>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <span id="topCloudPill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 font-bold text-[11px]">
                     <span id="topCloudDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                     <span id="topCloudText">جاري الاتصال بالسحابة (bunyan-chalet)...</span>
                 </span>
-            </div>
-            <div class="hidden sm:flex items-center gap-4 text-white/65 font-semibold">
-                <span>الساحل الشمالي • العين السخنة • مطروح</span>
-                <span class="text-bronze">|</span>
-                <span dir="ltr">0100 245 8890</span>
+                <a href="tel:01002458890" dir="ltr" class="hidden sm:inline-flex items-center gap-1 text-bronze font-extrabold hover:text-white transition">
+                    0100 245 8890
+                </a>
             </div>
         </div>
     </div>
 
-    <!-- ==================== شريط التنقل (Sticky Responsive Header) ==================== -->
-    <header class="sticky top-0 z-40 bg-warmBg/95 backdrop-blur-md border-b border-warmBorder">
+    <!-- ==================== شريط التنقل (Sticky White Header) ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-warmBorder shadow-sm">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
                 <!-- الشعار -->
                 <a href="#hero" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-                    <div class="w-10 h-10 rounded-xl bg-slateDark text-bronze flex items-center justify-center shadow-sm group-hover:bg-slateMid transition">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <div class="w-11 h-11 rounded-2xl bg-slateDark text-bronze flex items-center justify-center shadow-sm group-hover:bg-slateMid transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 10h.01M15 10h.01" />
                         </svg>
                     </div>
                     <div>
-                        <span class="block text-base sm:text-xl font-extrabold text-slateDark leading-none">بُنيان</span>
-                        <span class="block text-[11px] font-bold text-bronzeDark mt-0.5">لتشطيب الشاليهات</span>
+                        <span class="block text-base sm:text-xl font-black text-slateDark leading-none">بُنيان</span>
+                        <span class="block text-[11px] font-bold text-bronzeDark mt-0.5">بورتو جولف مارينا</span>
                     </div>
                 </a>
 
                 <!-- روابط سطح المكتب -->
-                <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-slateMid">
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-slateMid">
+                    <a href="#services" class="hover:text-bronzeDark transition">خدماتنا</a>
+                    <a href="#installments" class="hover:text-bronzeDark transition">التقسيط</a>
                     <a href="#calculator" class="hover:text-bronzeDark transition">الباقات والأسعار</a>
+                    <a href="#portfolio" class="hover:text-bronzeDark transition">أعمالنا</a>
                     <a href="#tracker" class="hover:text-bronzeDark transition">متابعة شاليهك</a>
+                    <a href="#reviews" class="hover:text-bronzeDark transition">آراء العملاء</a>
                 </nav>
 
                 <!-- أزرار حساب العميل + الإدارة + قائمة الموبايل -->
@@ -167,7 +187,7 @@
                     </div>
 
                     <!-- زر لوحة الإدارة -->
-                    <button id="openAdminBtn" type="button" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-bold text-slateDark bg-white hover:bg-bronzeSoft border border-warmBorder hover:border-bronze/50 rounded-xl transition shadow-sm">
+                    <button id="openAdminBtn" type="button" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-bold text-slateDark bg-warmBg hover:bg-bronzeSoft border border-warmBorder hover:border-bronze/50 rounded-xl transition shadow-sm">
                         <svg class="w-4 h-4 text-bronzeDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                         </svg>
@@ -176,7 +196,7 @@
                     </button>
 
                     <!-- زر قائمة الموبايل -->
-                    <button id="mobileMenuBtn" type="button" aria-label="فتح القائمة" class="lg:hidden p-2.5 rounded-xl border border-warmBorder bg-white text-slateDark hover:bg-bronzeSoft transition">
+                    <button id="mobileMenuBtn" type="button" aria-label="فتح القائمة" class="lg:hidden p-2.5 rounded-xl border border-warmBorder bg-white text-slateDark hover:bg-warmBg transition">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
@@ -186,58 +206,307 @@
         </div>
 
         <!-- قائمة الموبايل المنسدلة -->
-        <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-warmBorder px-4 pt-2 pb-4 space-y-2 shadow-sm">
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-warmBorder px-4 pt-2 pb-4 space-y-1.5 shadow-md">
+            <a href="#services" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-bold text-slateDark hover:bg-warmBg">خدماتنا</a>
+            <a href="#installments" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-bold text-slateDark hover:bg-warmBg">عرض التقسيط</a>
             <a href="#calculator" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-bold text-slateDark hover:bg-warmBg">الباقات والأسعار</a>
+            <a href="#portfolio" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-bold text-slateDark hover:bg-warmBg">معرض أعمالنا</a>
             <a href="#tracker" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-bold text-slateDark hover:bg-warmBg">متابعة شاليهك</a>
-            <button id="mobileBookBtn" type="button" class="w-full mt-1 px-4 py-3 text-sm font-bold text-white bg-slateDark rounded-xl">
+            <a href="#reviews" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-bold text-slateDark hover:bg-warmBg">آراء العملاء</a>
+            <button id="mobileBookBtn" type="button" class="w-full mt-2 px-4 py-3 text-sm font-extrabold text-white bg-slateDark rounded-xl">
                 احجز معاينة مجانية
             </button>
         </div>
     </header>
 
     <main>
-        <!-- ==================== القسم 1: الواجهة الرئيسية وحاسبة تشطيب الشاليهات ==================== -->
-        <section id="hero" class="relative pt-10 pb-12 sm:pt-16 sm:pb-16">
+        <!-- ==================== القسم 1: الواجهة الرئيسية (كحلي ملكي + صورة بورتو جولف مارينا) ==================== -->
+        <section id="hero" class="relative bg-gradient-to-b from-slateDark via-slateDark to-slateDeep text-white pt-8 pb-14 sm:pt-14 sm:pb-20 overflow-hidden">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="max-w-3xl mx-auto text-center">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-bronzeSoft border border-bronze/30 text-bronzeDark text-xs sm:text-sm font-bold mb-5">
-                        <span class="w-2 h-2 rounded-full bg-bronze"></span>
-                        متخصصون في تشطيب الشاليهات الساحلية على المفتاح
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                    <!-- الصورة البارزة (تظهر أولاً في الموبايل وعلى اليسار في سطح المكتب) -->
+                    <div class="lg:col-span-6 lg:order-2">
+                        <div class="relative rounded-[28px] overflow-hidden shadow-2xl border border-white/15 bg-slateDeep aspect-[4/3]">
+                            <img
+                                src="porto.jpg"
+                                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80';"
+                                alt="تشطيب شاليهات بورتو جولف مارينا - بُنيان"
+                                class="w-full h-full object-cover"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-slateDeep/80 via-transparent to-black/15"></div>
+                            <div class="absolute top-4 right-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slateDeep/75 backdrop-blur-md border border-white/20 text-xs font-extrabold text-white">
+                                <span class="w-2 h-2 rounded-full bg-bronze"></span>
+                                بورتو جولف مارينا — الساحل الشمالي
+                            </div>
+                            <div class="absolute bottom-4 right-4 left-4 flex items-center justify-between gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-2.5">
+                                <span class="text-xs sm:text-sm font-extrabold text-white">تشطيب وفرش على المفتاح</span>
+                                <span class="text-xs font-bold text-bronze">من تنفيذ بُنيان</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <h1 class="text-3xl sm:text-5xl font-extrabold text-slateDark leading-tight tracking-tight">
-                        شطّب شاليهك بوضوح.. وتابع نسبة الإنجاز لحظة بلحظة
-                    </h1>
+                    <!-- المحتوى النصي والأزرار -->
+                    <div class="lg:col-span-6 lg:order-1 text-right space-y-5">
+                        <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-bronze tracking-wide">
+                            <span>تشطيب</span>
+                            <span>•</span>
+                            <span>فرش</span>
+                            <span>•</span>
+                            <span>صيانة</span>
+                        </div>
 
-                    <p class="mt-4 text-base sm:text-lg text-slateMid/80 leading-relaxed max-w-2xl mx-auto">
-                        اختر مساحة شاليهك (30 أو 60 أو 80 م²) وحدد باقة التشطيب المناسبة لمعرفة السعر الدقيق فوراً، وسجّل بحسابك لمتابعة مراحل تشطيب شاليهك مباشرة من أي جهاز.
+                        <p class="text-lg sm:text-xl font-bold text-white/85 leading-snug">
+                            بُنيان للتشطيب والفرش في بورتو جولف مارينا
+                        </p>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-black text-white leading-[1.18] tracking-tight">
+                            وحدة تشبهك.
+                            <span class="block mt-1">وتفاصيل تريحك.</span>
+                        </h1>
+
+                        <p class="text-sm sm:text-base text-white/75 leading-relaxed max-w-xl">
+                            من التأسيس لآخر قطعة أثاث، بنجهّز شاليهك في بورتو جولف مارينا والساحل الشمالي على ذوقك واحتياجك — بأسعار محددة، تقسيط مريح، ومتابعة لحظية لكل مرحلة من موبايلك.
+                        </p>
+
+                        <!-- بانر الواتساب الواضح لمشاهدة صور الأعمال -->
+                        <div class="pt-1">
+                            <a href="https://wa.me/201002458890?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D9%88%D9%81%20%D8%B5%D9%88%D8%B1%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83%D9%85%20%D9%81%D9%8A%20%D8%AA%D8%B4%D8%B7%D9%8A%D8%A8%20%D8%A7%D9%84%D8%B4%D8%A7%D9%84%D9%8A%D9%87%D8%A7%D8%AA"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm sm:text-base shadow-lg transition transform hover:-translate-y-0.5">
+                                <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12.031 2C6.51 2 2.018 6.492 2.018 12.013c0 1.765.461 3.488 1.337 5.004L2 22l5.115-1.341a9.973 9.973 0 004.916 1.292h.004c5.52 0 10.013-4.492 10.013-10.013C22.048 6.492 17.551 2 12.031 2zm5.817 14.23c-.245.69-1.43 1.318-1.976 1.4-.503.076-1.156.108-1.868-.118-.434-.138-.99-.322-1.703-.63-2.996-1.294-4.952-4.316-5.102-4.516-.15-.2-1.218-1.622-1.218-3.095 0-1.473.77-2.196 1.044-2.495.274-.3.597-.374.796-.374.2 0 .398.002.573.01.184.009.43-.07.673.514.249.6.847 2.067.921 2.217.075.15.125.324.025.524-.1.2-.15.324-.3.499-.15.174-.315.39-.449.524-.15.15-.306.312-.131.612.174.3.776 1.281 1.667 2.076 1.147 1.023 2.114 1.34 2.413 1.49.3.15.474.125.648-.075.175-.2.747-.873.946-1.173.2-.3.399-.25.673-.15.274.1 1.743.823 2.042.973.3.15.498.225.573.35.075.124.075.723-.17 1.413z"/>
+                                </svg>
+                                <span>عايز تشوف صور أعمالنا؟ ادخل على الواتساب</span>
+                            </a>
+                        </div>
+
+                        <!-- أزرار سريعة للحاسبة والمتابعة -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                            <a href="#calculator" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-bronze hover:bg-bronzeDark text-white font-extrabold text-sm transition shadow-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                </svg>
+                                احسب تكلفة شاليهك
+                            </a>
+                            <a href="#tracker" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm transition">
+                                <svg class="w-4 h-4 text-bronze" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                تابع نسبة تشطيب شاليهك
+                            </a>
+                        </div>
+
+                        <!-- رابط المقر على خرائط جوجل -->
+                        <div class="pt-3 border-t border-white/10">
+                            <a href="https://maps.google.com/?q=Porto+Golf+Marina+North+Coast+Egypt" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-white/80 hover:text-bronze transition underline underline-offset-4">
+                                <svg class="w-4 h-4 text-bronze shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                مقرنا داخل بورتو جولف مارينا — افتحه على خرائط جوجل
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== القسم 2: بطاقات الثقة والأرقام (4 كروت بيضاء نظيفة) ==================== -->
+        <section class="py-10 sm:py-14 bg-warmBg">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 text-center border border-warmBorder shadow-sm hover:shadow-md transition">
+                        <div class="text-2xl sm:text-3xl font-black text-slateDark">365 يوم</div>
+                        <p class="text-xs sm:text-sm font-semibold text-slateMid/80 mt-2">قسم صيانة داخل الجولف</p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 text-center border border-warmBorder shadow-sm hover:shadow-md transition">
+                        <div class="text-2xl sm:text-3xl font-black text-slateDark">سنة ضمان</div>
+                        <p class="text-xs sm:text-sm font-semibold text-slateMid/80 mt-2">بعد تسليم أعمال التشطيب</p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 text-center border border-warmBorder shadow-sm hover:shadow-md transition">
+                        <div class="text-2xl sm:text-3xl font-black text-slateDark">حقك محفوظ</div>
+                        <p class="text-xs sm:text-sm font-semibold text-slateMid/80 mt-2">بعقود واضحة ومواصفات دقيقة</p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 text-center border border-warmBorder shadow-sm hover:shadow-md transition">
+                        <div class="text-2xl sm:text-3xl font-black text-slateDark">متابعة حية</div>
+                        <p class="text-xs sm:text-sm font-semibold text-slateMid/80 mt-2">نسبة إنجاز شاليهك أونلاين</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== القسم 3: خدماتنا (01 - 02 - 03) ==================== -->
+        <section id="services" class="py-12 sm:py-20 bg-warmBg">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-10 sm:mb-12">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-bronzeSoft border border-bronze/25 text-bronzeDark text-xs font-extrabold">
+                        <span class="w-2 h-2 rounded-full bg-bronze"></span>
+                        وحدتك في إيد واحدة
+                    </span>
+                    <h2 class="mt-4 text-3xl sm:text-4xl font-black text-slateDark leading-tight">
+                        كل اللي محتاجه مكانك.
+                        <span class="block mt-1">من البداية، لسنين قدّام.</span>
+                    </h2>
+                    <p class="mt-3 text-sm sm:text-base text-slateMid/80 leading-relaxed">
+                        بنربط تفاصيل التنفيذ باختياراتك، علشان النتيجة تناسب حياتك مش بس شكل المكان — من أول التأسيس لحد التسليم والصيانة بعد الاستلام.
                     </p>
+                </div>
 
-                    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-                        <a href="#calculator" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-slateDark text-white font-bold text-base hover:bg-slateMid transition shadow-sm">
-                            <svg class="w-5 h-5 text-bronze" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                            </svg>
-                            احسب تكلفة شاليهك
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+                    <!-- 01 -->
+                    <div class="bg-white rounded-[28px] p-6 sm:p-7 border border-warmBorder shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="text-4xl font-black text-bronzeDark tracking-tight">01</span>
+                                <div class="w-12 h-12 rounded-2xl bg-bronzeSoft text-slateDark flex items-center justify-center">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-black text-slateDark">تشطيب من الأساس</h3>
+                            <p class="text-sm text-slateMid/80 mt-2.5 leading-relaxed">
+                                تأسيس وتشطيب بتفاصيل واضحة وخامات مقاومة للرطوبة الساحلية. اختار باقتك، ونعدّل بنودها حسب اللي تحتاجه وحدتك.
+                            </p>
+                        </div>
+                        <a href="#calculator" class="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-slateDark hover:text-bronzeDark transition">
+                            <span>قارن باقات التشطيب</span>
+                            <span>↖</span>
                         </a>
-                        <a href="#tracker" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-white text-slateDark font-bold text-base border border-warmBorder hover:border-bronze hover:bg-bronzeSoft/50 transition shadow-sm">
-                            <svg class="w-5 h-5 text-bronzeDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                            تابع نسبة تشطيب شاليهك
+                    </div>
+
+                    <!-- 02 -->
+                    <div class="bg-white rounded-[28px] p-6 sm:p-7 border border-warmBorder shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="text-4xl font-black text-bronzeDark tracking-tight">02</span>
+                                <div class="w-12 h-12 rounded-2xl bg-bronzeSoft text-slateDark flex items-center justify-center">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M5 10V7a2 2 0 012-2h10a2 2 0 012 2v3m-1 0v7a2 2 0 01-2 2H6a2 2 0 01-2-2v-7m2 7v2m12-2v2" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-black text-slateDark">فرش على اختيارك</h3>
+                            <p class="text-sm text-slateMid/80 mt-2.5 leading-relaxed">
+                                أثاث عملي وشيك يناسب مساحة شاليهك ويعبّر عن ذوقك. شوف اختيارات الفرش وابعتلنا القطع اللي عجبتك على الواتساب.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/201002458890?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A8%D8%A7%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D9%81%D8%B1%D8%B4"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-slateDark hover:text-bronzeDark transition">
+                            <span>اختار فرش وحدتك</span>
+                            <span>↖</span>
+                        </a>
+                    </div>
+
+                    <!-- 03 -->
+                    <div class="bg-white rounded-[28px] p-6 sm:p-7 border border-warmBorder shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="text-4xl font-black text-bronzeDark tracking-tight">03</span>
+                                <div class="w-12 h-12 rounded-2xl bg-bronzeSoft text-slateDark flex items-center justify-center">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-black text-slateDark">معاك بعد التسليم</h3>
+                            <p class="text-sm text-slateMid/80 mt-2.5 leading-relaxed">
+                                متابعة إلكترونية لكل مراحل التنفيذ، وقسم صيانة موجود جوه الجولف طول السنة علشان راحتك ومتابعتك متقفش عند الاستلام.
+                            </p>
+                        </div>
+                        <a href="#tracker" class="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-slateDark hover:text-bronzeDark transition">
+                            <span>تابع شاليهك أونلاين</span>
+                            <span>↖</span>
                         </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- حاسبة تشطيب الشاليهات والباقات -->
-        <section id="calculator" class="py-12 sm:py-18 border-t border-warmBorder bg-white/80">
+        <!-- ==================== القسم 4: عرض التقسيط (ارسم ديكورك في خيالك وقسّط على مهلك) ==================== -->
+        <section id="installments" class="py-14 sm:py-20 bg-white border-y border-warmBorder">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-9">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-bronzeSoft border border-bronze/25 text-bronzeDark text-xs font-extrabold">
+                        <span class="w-2 h-2 rounded-full bg-bronze"></span>
+                        فرصة تبدأ بيها دلوقتي
+                    </span>
+                    <h2 class="mt-4 text-3xl sm:text-4xl font-black text-slateDark leading-snug">
+                        ارسم ديكورك في خيالك.
+                        <span class="block mt-1">وقسّط على مهلك من غير ما يشغل بالك.</span>
+                    </h2>
+                    <p class="mt-3 text-sm sm:text-base text-slateMid/80 leading-relaxed">
+                        عرض خاص لفترة محدودة بأحسن سعر في الماركت كله: قسّط كامل مبلغ التشطيب والفرش على 6 أشهر بدون فوائد، على كل الباقات والمساحات.
+                    </p>
+                </div>
+
+                <!-- بطاقتان كبيرتان للتقسيط والضمان -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mb-5">
+                    <div class="bg-iceBg rounded-[28px] p-7 sm:p-8 border border-warmBorder">
+                        <div class="text-4xl sm:text-5xl font-black text-slateDark">6 أشهر</div>
+                        <p class="text-sm sm:text-base font-bold text-slateMid mt-2.5">تقسيط بدون فوائد على كل الباقات</p>
+                    </div>
+                    <div class="bg-iceBg rounded-[28px] p-7 sm:p-8 border border-warmBorder">
+                        <div class="text-4xl sm:text-5xl font-black text-slateDark">ضمان سنة</div>
+                        <p class="text-sm sm:text-base font-bold text-slateMid mt-2.5">كاملة على أعمالنا بعد التسليم</p>
+                    </div>
+                </div>
+
+                <!-- 3 شرائط مميزات أفقية -->
+                <div class="space-y-3 mb-8">
+                    <div class="flex items-center gap-3 bg-iceBg/75 border border-warmBorder rounded-2xl px-5 py-3.5 text-sm font-bold text-slateDark">
+                        <svg class="w-5 h-5 text-bronzeDark shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                        <span>ضمان التشطيب سنة كاملة بعد التسليم بعقد رسمي</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-iceBg/75 border border-warmBorder rounded-2xl px-5 py-3.5 text-sm font-bold text-slateDark">
+                        <svg class="w-5 h-5 text-bronzeDark shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                        <span>ضمان الفرش 5 سنوات ضمن عرض التقسيط</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-iceBg/75 border border-warmBorder rounded-2xl px-5 py-3.5 text-sm font-bold text-slateDark">
+                        <svg class="w-5 h-5 text-bronzeDark shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <span>كل باقة قابلة للتعديل حسب احتياجك وميزانيتك</span>
+                    </div>
+                </div>
+
+                <!-- أزرار العرض -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="https://wa.me/201002458890?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%AA%D9%82%D8%B3%D9%8A%D8%B7%20%D8%B9%D9%84%D9%89%206%20%D8%A3%D8%B4%D9%87%D8%B1"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-slateDark hover:bg-slateMid text-white font-extrabold text-sm transition shadow-sm">
+                        <svg class="w-4 h-4 text-bronze" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                        </svg>
+                        اسأل عن العروض
+                    </a>
+                    <a href="#calculator" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-warmBg border border-warmBorder text-slateDark font-extrabold text-sm transition shadow-sm">
+                        <span>شوف الباقات</span>
+                        <span>↖</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== القسم 5: حاسبة تشطيب الشاليهات والباقات ==================== -->
+        <section id="calculator" class="py-14 sm:py-20 bg-warmBg">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-                    <span class="text-xs font-bold text-bronzeDark bg-bronzeSoft px-3.5 py-1 rounded-full border border-bronze/25">الباقات والأسعار</span>
-                    <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-slateDark">اختر مساحة شاليهك وباقة التشطيب</h2>
-                    <p class="mt-2 text-sm sm:text-base text-slateMid/80">أسعار محددة وواضحة لكل مساحة بدون مفاجآت، شاملة الخامات والمصنعيات والإشراف الهندسي.</p>
+                    <span class="inline-flex items-center gap-2 text-xs font-extrabold text-bronzeDark bg-bronzeSoft px-4 py-1.5 rounded-full border border-bronze/25">
+                        <span class="w-2 h-2 rounded-full bg-bronze"></span>
+                        الباقات والأسعار
+                    </span>
+                    <h2 class="mt-3 text-2xl sm:text-4xl font-black text-slateDark">اختر مساحة شاليهك وباقة التشطيب</h2>
+                    <p class="mt-2.5 text-sm sm:text-base text-slateMid/80">أسعار محددة وواضحة لكل مساحة بدون مفاجآت، شاملة الخامات والمصنعيات والإشراف الهندسي.</p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -246,7 +515,7 @@
                         <!-- الخطوة 1: مساحات الشاليهات الثلاثة -->
                         <div class="space-y-3.5">
                             <div class="flex items-center gap-2.5 px-1">
-                                <span class="w-6 h-6 rounded-full bg-slateDark text-bronze text-xs font-extrabold flex items-center justify-center">1</span>
+                                <span class="w-7 h-7 rounded-full bg-slateDark text-bronze text-xs font-extrabold flex items-center justify-center">1</span>
                                 <h3 class="text-base font-extrabold text-slateDark">اختر مساحة الشاليه</h3>
                             </div>
                             <div id="chaletAreasContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
@@ -257,7 +526,7 @@
                         <!-- الخطوة 2: بطاقات الباقات الثلاثة -->
                         <div class="space-y-3.5">
                             <div class="flex items-center gap-2.5 px-1">
-                                <span class="w-6 h-6 rounded-full bg-slateDark text-bronze text-xs font-extrabold flex items-center justify-center">2</span>
+                                <span class="w-7 h-7 rounded-full bg-slateDark text-bronze text-xs font-extrabold flex items-center justify-center">2</span>
                                 <h3 class="text-base font-extrabold text-slateDark">اختر باقة التشطيب المناسبة</h3>
                             </div>
                             <div id="packagesContainer" class="grid grid-cols-1 gap-4">
@@ -268,33 +537,33 @@
 
                     <!-- العمود الأيسر: ملخص التكلفة المباشر -->
                     <div class="lg:col-span-5 lg:sticky lg:top-24">
-                        <div class="bg-slateDark text-white rounded-3xl p-6 sm:p-7 shadow-lg border border-slateMid">
+                        <div class="bg-slateDark text-white rounded-[28px] p-6 sm:p-7 shadow-xl border border-slateMid">
                             <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-4">
                                 <span class="text-sm font-semibold text-white/75">ملخص تكلفة الشاليه</span>
-                                <span id="summaryPackageBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-bronze/20 text-bronze">باقة سوبر لوكس</span>
+                                <span id="summaryPackageBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-bronze/20 text-bronze">باقة VIP</span>
                             </div>
 
                             <!-- السعر الدقيق -->
                             <div class="py-6 border-b border-white/10">
-                                <div class="text-xs text-white/60 mb-1">التكلفة الإجمالية للباقة المختارة</div>
+                                <div class="text-xs text-white/65 mb-1">التكلفة الإجمالية للباقة المختارة</div>
                                 <div class="flex items-baseline gap-2">
-                                    <span id="summaryTotalCost" class="text-3xl sm:text-4xl font-extrabold text-bronze tracking-tight">400,000</span>
+                                    <span id="summaryTotalCost" class="text-3xl sm:text-4xl font-black text-bronze tracking-tight">350,000</span>
                                     <span class="text-base font-bold text-white/80">ج.م</span>
                                 </div>
-                                <p class="text-xs text-white/65 mt-2.5 bg-white/5 rounded-xl px-3 py-2 border border-white/10">
+                                <p class="text-xs text-white/70 mt-2.5 bg-white/5 rounded-xl px-3 py-2 border border-white/10">
                                     نطاق أسعار <span id="summaryRangeLabel" class="text-white font-bold">شاليه 60 م²</span>:
-                                    <span id="summaryPriceRange" class="text-bronze font-extrabold">من 350,000 إلى 450,000 ج.م</span>
+                                    <span id="summaryPriceRange" class="text-bronze font-extrabold">من 350,000 إلى 400,000 ج.م</span>
                                 </p>
                             </div>
 
                             <!-- المساحة والمدة -->
                             <div class="grid grid-cols-2 gap-3 py-5 border-b border-white/10">
                                 <div class="bg-white/5 rounded-xl p-3.5">
-                                    <div class="text-xs text-white/60">مساحة الشاليه</div>
+                                    <div class="text-xs text-white/65">مساحة الشاليه</div>
                                     <div class="text-lg font-bold text-white mt-0.5"><span id="summaryArea">60</span> م²</div>
                                 </div>
                                 <div class="bg-white/5 rounded-xl p-3.5">
-                                    <div class="text-xs text-white/60">مدة التسليم المتوقعة</div>
+                                    <div class="text-xs text-white/65">مدة التسليم المتوقعة</div>
                                     <div id="summaryDuration" class="text-base font-bold text-white mt-1">60 يوم</div>
                                 </div>
                             </div>
@@ -308,7 +577,7 @@
                             </div>
 
                             <!-- زر الحجز -->
-                            <button id="calcBookBtn" type="button" class="w-full mt-2 py-3.5 px-6 rounded-xl bg-bronze hover:bg-bronzeDark text-white font-extrabold text-base transition shadow-sm flex items-center justify-center gap-2">
+                            <button id="calcBookBtn" type="button" class="w-full mt-2 py-3.5 px-6 rounded-2xl bg-bronze hover:bg-bronzeDark text-white font-extrabold text-base transition shadow-sm flex items-center justify-center gap-2">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                 </svg>
@@ -320,20 +589,141 @@
             </div>
         </section>
 
-        <!-- ==================== القسم 2: متابعة نسبة تشطيب الشاليه المباشرة ==================== -->
-        <section id="tracker" class="py-16 sm:py-24 border-t border-warmBorder">
+        <!-- ==================== القسم 6: معرض أعمالنا (كحلي ملكي - شغلنا هو اللي يتكلم) ==================== -->
+        <section id="portfolio" class="py-16 sm:py-24 bg-slateDark text-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+                    <div class="max-w-xl">
+                        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-bronze text-xs font-extrabold">
+                            <span class="w-2 h-2 rounded-full bg-bronze"></span>
+                            شغلنا هو اللي يتكلم
+                        </span>
+                        <h2 class="mt-4 text-3xl sm:text-4xl font-black text-white leading-tight">
+                            من وحدات سلّمناها.
+                            <span class="block mt-1">لأفكار ممكن تناسب وحدتك.</span>
+                        </h2>
+                    </div>
+
+                    <a href="https://wa.me/201002458890?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D9%88%D9%81%20%D8%B5%D9%88%D8%B1%20%D8%A3%D9%83%D8%AA%D8%B1%20%D9%85%D9%86%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83%D9%85"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-bronze/60 hover:bg-bronze text-white font-bold text-sm transition shrink-0">
+                        <span>معرض أعمالنا على الواتساب</span>
+                        <span>↖</span>
+                    </a>
+                </div>
+
+                <!-- جولة فيديو حقيقية لوحدة تم تسليمها في بورتو جولف مارينا -->
+                <div class="mb-8 bg-slateDeep/80 rounded-[28px] border border-white/15 p-4 sm:p-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-5">
+                            <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-black aspect-[9/14] sm:aspect-[4/5] max-h-[440px] mx-auto">
+                                <video
+                                    id="chaletTourVideo"
+                                    controls
+                                    playsinline
+                                    preload="metadata"
+                                    poster="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"
+                                    class="w-full h-full object-cover"
+                                >
+                                    <source src="tour.mp4" type="video/mp4">
+                                </video>
+                                <div class="absolute top-3 right-3 pointer-events-none px-3 py-1 rounded-full bg-slateDeep/80 backdrop-blur-md border border-white/20 text-[11px] font-extrabold text-bronze">
+                                    جولة حقيقية على الطبيعة
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7 space-y-4 text-right">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-bronze/20 text-bronze text-xs font-extrabold">
+                                تشطيب وفرش كامل — بورتو جولف مارينا
+                            </span>
+                            <h3 class="text-2xl sm:text-3xl font-black text-white leading-snug">
+                                شاليه تم تسليمه على المفتاح بإطلالة حمام السباحة والأكوا بارك
+                            </h3>
+                            <p class="text-sm text-white/75 leading-relaxed">
+                                نموذج حقيقي لجودة التنفيذ والتقفيل النهائي: أرضيات سيراميك كليوباترا ليزر كت لامع، أسقف جبس بورد فلات مع إضاءة ليد بروفايل واسبوتات، مطبخ أمريكي بكونتر جرانيت، حمام متكامل بمراية ليد وشاور، غرف نوم مفروشة بالكامل، وباب بلكونة ألوميتال PS.
+                            </p>
+                            <div class="grid grid-cols-2 gap-3 pt-1">
+                                <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
+                                    <div class="text-xs text-bronze font-bold">الإضاءة والأسقف</div>
+                                    <div class="text-xs sm:text-sm font-extrabold text-white mt-1">ليد بروفايل + اسبوتات + جبس فلات</div>
+                                </div>
+                                <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
+                                    <div class="text-xs text-bronze font-bold">الأرضيات والتقفيل</div>
+                                    <div class="text-xs sm:text-sm font-extrabold text-white mt-1">كليوباترا ليزر كت + ألوميتال PS</div>
+                                </div>
+                                <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
+                                    <div class="text-xs text-bronze font-bold">المطبخ والحمام</div>
+                                    <div class="text-xs sm:text-sm font-extrabold text-white mt-1">مطبخ أمريكي + مراية ليد وإيديال ستاندرد</div>
+                                </div>
+                                <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
+                                    <div class="text-xs text-bronze font-bold">الغرف والفرش</div>
+                                    <div class="text-xs sm:text-sm font-extrabold text-white mt-1">غرف نوم كاملة + كنبة سرير بالريسبشن</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- شبكة 4 صور للتفاصيل والمراحل -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div>
+                        <div class="rounded-3xl overflow-hidden border border-white/15 bg-slateDeep aspect-[4/4]">
+                            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80" alt="تشطيب وفرش الريسبشن" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        </div>
+                        <div class="mt-3 px-1">
+                            <span class="text-xs font-bold text-bronze">تشطيب وفرش الريسبشن</span>
+                            <h4 class="text-base font-extrabold text-white mt-0.5">الراحة تبدأ من اختيارك.</h4>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="rounded-3xl overflow-hidden border border-white/15 bg-slateDeep aspect-[4/4]">
+                            <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=800&q=80" alt="تشطيب الحمام" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        </div>
+                        <div class="mt-3 px-1">
+                            <span class="text-xs font-bold text-bronze">تشطيب الحمام</span>
+                            <h4 class="text-base font-extrabold text-white mt-0.5">كل ركن له اهتمامه.</h4>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="rounded-3xl overflow-hidden border border-white/15 bg-slateDeep aspect-[4/4]">
+                            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80" alt="تفاصيل التشطيب" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        </div>
+                        <div class="mt-3 px-1">
+                            <span class="text-xs font-bold text-bronze">تفاصيل التشطيب</span>
+                            <h4 class="text-base font-extrabold text-white mt-0.5">لمسات بتفرق.</h4>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="rounded-3xl overflow-hidden border border-white/15 bg-slateDeep aspect-[4/4]">
+                            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" alt="مرحلة التأسيس" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        </div>
+                        <div class="mt-3 px-1">
+                            <span class="text-xs font-bold text-bronze">مرحلة التأسيس</span>
+                            <h4 class="text-base font-extrabold text-white mt-0.5">الجمال أساسه شغل صح.</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== القسم 7: متابعة نسبة تشطيب الشاليه المباشرة (Firebase Live Tracker) ==================== -->
+        <section id="tracker" class="py-16 sm:py-24 bg-warmBg border-b border-warmBorder">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-2xl mx-auto mb-10">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-warmBorder text-xs font-bold text-slateMid shadow-sm">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-warmBorder text-xs font-bold text-slateMid shadow-sm">
                         <span id="trackerLiveDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                         <span id="trackerLiveText">جاري مزامنة بيانات الشاليهات...</span>
                     </div>
-                    <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-slateDark">متابعة شاليهك لحظة بلحظة</h2>
-                    <p class="mt-2 text-sm sm:text-base text-slateMid/80">أدخل كود الشاليه الخاص بك للاطلاع على نسبة الإنجاز الإجمالية وتفاصيل المراحل الستة وآخر تحديثات الموقع.</p>
+                    <h2 class="mt-3 text-2xl sm:text-4xl font-black text-slateDark">متابعة شاليهك لحظة بلحظة</h2>
+                    <p class="mt-2.5 text-sm sm:text-base text-slateMid/80">أدخل كود الشاليه الخاص بك للاطلاع على نسبة الإنجاز الإجمالية وتفاصيل المراحل الستة وآخر تحديثات الموقع.</p>
                 </div>
 
                 <!-- شريط شاليهات العميل المسجل -->
-                <div id="myLinkedChaletsBar" class="hidden max-w-3xl mx-auto mb-6 bg-bronzeSoft/80 border border-bronze/40 rounded-2xl p-4">
+                <div id="myLinkedChaletsBar" class="hidden max-w-3xl mx-auto mb-6 bg-bronzeSoft/90 border border-bronze/40 rounded-2xl p-4">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                         <div class="flex items-center gap-2">
                             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
@@ -398,7 +788,7 @@
                 </div>
 
                 <!-- لوحة عرض تفاصيل الشاليه -->
-                <div id="unitDashboard" class="hidden bg-white border border-warmBorder rounded-3xl p-5 sm:p-8 shadow-sm">
+                <div id="unitDashboard" class="hidden bg-white border border-warmBorder rounded-[28px] p-5 sm:p-8 shadow-sm">
                     <!-- رأس اللوحة -->
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-warmBorder">
                         <div>
@@ -446,17 +836,17 @@
                         <!-- العمود الأيمن: الحلقة الدائرية + سجل التحديثات -->
                         <div class="lg:col-span-4 space-y-6">
                             <!-- الحلقة الدائرية SVG -->
-                            <div class="bg-warmBg/70 border border-warmBorder rounded-2xl p-6 text-center flex flex-col items-center">
+                            <div class="bg-warmBg/80 border border-warmBorder rounded-2xl p-6 text-center flex flex-col items-center">
                                 <h4 class="text-sm font-bold text-slateMid mb-4">نسبة الإنجاز الإجمالية</h4>
                                 <div class="relative w-48 h-48 flex items-center justify-center">
                                     <svg class="w-full h-full" viewBox="0 0 180 180">
-                                        <circle cx="90" cy="90" r="76" fill="none" stroke="#E7E1D7" stroke-width="13" />
+                                        <circle cx="90" cy="90" r="76" fill="none" stroke="#DCE5F0" stroke-width="13" />
                                         <circle
                                             id="overallProgressCircle"
                                             class="progress-ring-circle"
                                             cx="90" cy="90" r="76"
                                             fill="none"
-                                            stroke="#B88B58"
+                                            stroke="#C89B54"
                                             stroke-width="13"
                                             stroke-linecap="round"
                                             stroke-dasharray="477.52"
@@ -464,7 +854,7 @@
                                         />
                                     </svg>
                                     <div class="absolute inset-0 flex flex-col items-center justify-center">
-                                        <span id="overallPercentText" class="text-4xl font-extrabold text-slateDark leading-none">0%</span>
+                                        <span id="overallPercentText" class="text-4xl font-black text-slateDark leading-none">0%</span>
                                         <span class="text-xs font-semibold text-slateMid/70 mt-1.5">مكتمل</span>
                                     </div>
                                 </div>
@@ -502,33 +892,131 @@
                 </div>
             </div>
         </section>
+
+        <!-- ==================== القسم 8: آراء عملائنا ==================== -->
+        <section id="reviews" class="py-16 sm:py-22 bg-iceBg">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-10">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-bronzeSoft border border-bronze/25 text-bronzeDark text-xs font-extrabold">
+                        <span class="w-2 h-2 rounded-full bg-bronze"></span>
+                        رأي عملائنا
+                    </span>
+                    <h2 class="mt-4 text-3xl sm:text-4xl font-black text-slateDark leading-snug">
+                        كلام العملاء هو اللي بيدفعنا.
+                        <span class="block mt-1">ونطوّر شغلنا بيه.</span>
+                    </h2>
+                    <p class="mt-3 text-sm sm:text-base text-slateMid/80 leading-relaxed">
+                        رأيك هو محفزنا — كل تعليق بنسمعه من عملائنا بيحدد خطواتنا الجاية، وكل شاليه جديد فرصة نكون أحسن.
+                    </p>
+
+                    <div class="mt-6 flex flex-wrap items-center gap-3">
+                        <button type="button" onclick="document.getElementById('calcBookBtn').click()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slateDark hover:bg-slateMid text-white font-extrabold text-sm transition shadow-sm">
+                            احجز معاينة مجانية
+                        </button>
+                        <a href="https://wa.me/201002458890?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D8%A7%D9%83%D9%85%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AA%D8%B4%D8%B7%D9%8A%D8%A8%20%D8%B4%D8%A7%D9%84%D9%8A%D9%87"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-warmBg border border-warmBorder text-slateDark font-extrabold text-sm transition shadow-sm">
+                            تواصل معنا واتساب
+                        </a>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-white rounded-[26px] p-6 border border-warmBorder shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="text-bronze text-base tracking-widest mb-3">★★★★★</div>
+                            <p class="text-sm text-slateMid/90 leading-relaxed">
+                                "من أفضل الشركات في بورتو جولف مارينا؛ شطبت شاليهين معاهم لأني لقيت عندهم أحسن سعر وأعلى كواليتي والتزام في المواعيد، وفكرة المتابعة أونلاين ريحتني جداً."
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-warmBorder flex items-center justify-between">
+                            <span class="text-sm font-extrabold text-slateDark">م. إسلام</span>
+                            <span class="text-2xl font-black text-bronze/60 leading-none">❞</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-[26px] p-6 border border-warmBorder shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="text-bronze text-base tracking-widest mb-3">★★★★★</div>
+                            <p class="text-sm text-slateMid/90 leading-relaxed">
+                                "التسليم كان في معاده، والتفاصيل طلعت أحسن من اللي اتفقنا عليه والمتابعة بعد التسليم مش بتقف — التزام واحترافية من أول يوم لحد استلام المفتاح."
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-warmBorder flex items-center justify-between">
+                            <span class="text-sm font-extrabold text-slateDark">د. سارة عبد الرحمن</span>
+                            <span class="text-2xl font-black text-bronze/60 leading-none">❞</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-[26px] p-6 border border-warmBorder shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="text-bronze text-base tracking-widest mb-3">★★★★★</div>
+                            <p class="text-sm text-slateMid/90 leading-relaxed">
+                                "عرض التقسيط بدون فوائد مع وضوح أسعار الباقات خلاني أبدأ فوراً من غير قلق. كل مرحلة كانت بتتحدّث على الموقع أول بأول بصورة واضحة ومنظمة."
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-warmBorder flex items-center justify-between">
+                            <span class="text-sm font-extrabold text-slateDark">أ. حسام الدين</span>
+                            <span class="text-2xl font-black text-bronze/60 leading-none">❞</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
+    <!-- ==================== أزرار سريعة عائمة (واتساب + الموقع على الخريطة) ==================== -->
+    <div class="fixed bottom-5 left-5 z-30 flex flex-col gap-2.5">
+        <a href="https://wa.me/201002458890?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D9%88%D9%81%20%D8%B5%D9%88%D8%B1%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83%D9%85"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="واتساب"
+           class="w-12 h-12 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg flex items-center justify-center transition transform hover:scale-105">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 2C6.51 2 2.018 6.492 2.018 12.013c0 1.765.461 3.488 1.337 5.004L2 22l5.115-1.341a9.973 9.973 0 004.916 1.292h.004c5.52 0 10.013-4.492 10.013-10.013C22.048 6.492 17.551 2 12.031 2zm5.817 14.23c-.245.69-1.43 1.318-1.976 1.4-.503.076-1.156.108-1.868-.118-.434-.138-.99-.322-1.703-.63-2.996-1.294-4.952-4.316-5.102-4.516-.15-.2-1.218-1.622-1.218-3.095 0-1.473.77-2.196 1.044-2.495.274-.3.597-.374.796-.374.2 0 .398.002.573.01.184.009.43-.07.673.514.249.6.847 2.067.921 2.217.075.15.125.324.025.524-.1.2-.15.324-.3.499-.15.174-.315.39-.449.524-.15.15-.306.312-.131.612.174.3.776 1.281 1.667 2.076 1.147 1.023 2.114 1.34 2.413 1.49.3.15.474.125.648-.075.175-.2.747-.873.946-1.173.2-.3.399-.25.673-.15.274.1 1.743.823 2.042.973.3.15.498.225.573.35.075.124.075.723-.17 1.413z"/>
+            </svg>
+        </a>
+        <a href="https://maps.google.com/?q=Porto+Golf+Marina+North+Coast+Egypt"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="موقعنا في بورتو جولف مارينا"
+           class="w-12 h-12 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-lg flex items-center justify-center transition transform hover:scale-105">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+        </a>
+    </div>
+
     <!-- ==================== التذييل (Footer) ==================== -->
-    <footer class="bg-slateDark text-white/80 border-t border-slateMid">
+    <footer class="bg-slateDeep text-white/80 border-t border-white/10">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
                 <div>
                     <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-xl bg-white/10 text-bronze flex items-center justify-center">
+                        <div class="w-10 h-10 rounded-xl bg-white/10 text-bronze flex items-center justify-center">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
                             </svg>
                         </div>
                         <div>
                             <span class="block text-lg font-extrabold text-white leading-none">بُنيان لتشطيب الشاليهات</span>
-                            <span class="block text-xs text-bronze mt-0.5">تشطيب ساحلي متكامل</span>
+                            <span class="block text-xs text-bronze mt-0.5">بورتو جولف مارينا — تشطيب وفرش وصيانة</span>
                         </div>
                     </div>
                     <p class="mt-3 text-sm text-white/65 leading-relaxed max-w-xs">
-                        نقدم حلول تشطيب وديكور متكاملة للشاليهات بمساحات 30 و 60 و 80 م² بخامات مقاومة للرطوبة ومتابعة إلكترونية حية.
+                        نقدم حلول تشطيب وديكور وفرش متكاملة للشاليهات بمساحات 30 و 60 و 80 م² بخامات مقاومة للرطوبة وتقسيط بدون فوائد ومتابعة إلكترونية حية.
                     </p>
                 </div>
 
                 <div>
                     <h4 class="text-sm font-bold text-white mb-3">روابط سريعة</h4>
                     <ul class="space-y-2 text-sm text-white/70">
+                        <li><a href="#services" class="hover:text-bronze transition">خدماتنا</a></li>
+                        <li><a href="#installments" class="hover:text-bronze transition">عرض التقسيط</a></li>
                         <li><a href="#calculator" class="hover:text-bronze transition">الباقات والأسعار</a></li>
+                        <li><a href="#portfolio" class="hover:text-bronze transition">معرض أعمالنا</a></li>
                         <li><a href="#tracker" class="hover:text-bronze transition">متابعة شاليهك</a></li>
                     </ul>
                 </div>
@@ -536,9 +1024,9 @@
                 <div>
                     <h4 class="text-sm font-bold text-white mb-3">تواصل معنا</h4>
                     <ul class="space-y-2 text-sm text-white/70">
-                        <li class="flex items-center gap-2"><span class="text-bronze">الهاتف:</span><span dir="ltr">0100 245 8890</span></li>
+                        <li class="flex items-center gap-2"><span class="text-bronze">الهاتف والواتساب:</span><span dir="ltr">0100 245 8890</span></li>
                         <li class="flex items-center gap-2"><span class="text-bronze">البريد:</span><span>info@bunyan-chalets.eg</span></li>
-                        <li class="flex items-center gap-2"><span class="text-bronze">النطاق:</span><span>الساحل الشمالي • العين السخنة • مطروح</span></li>
+                        <li class="flex items-center gap-2"><span class="text-bronze">النطاق:</span><span>بورتو جولف مارينا • الساحل الشمالي • العين السخنة</span></li>
                     </ul>
                 </div>
             </div>
@@ -548,8 +1036,8 @@
         </div>
     </footer>
 
-    <!-- ==================== القسم 3: نافذة حساب العميل (Firebase Auth) ==================== -->
-    <div id="clientAuthModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slateDark/70 backdrop-blur-sm">
+    <!-- ==================== نافذة حساب العميل (Firebase Auth) ==================== -->
+    <div id="clientAuthModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slateDeep/75 backdrop-blur-sm">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-warmBorder relative max-h-[92vh] overflow-y-auto custom-scroll">
             <button id="closeClientAuthBtn" type="button" aria-label="إغلاق" class="absolute top-5 left-5 p-2 rounded-xl text-slateMid hover:bg-warmBg transition">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -611,7 +1099,7 @@
     </div>
 
     <!-- ==================== لوحة العميل (شاليهاتي) ==================== -->
-    <div id="clientPortalModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 bg-slateDark/70 backdrop-blur-sm">
+    <div id="clientPortalModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 bg-slateDeep/75 backdrop-blur-sm">
         <div class="bg-warmBg rounded-3xl max-w-4xl w-full max-h-[92vh] shadow-2xl border border-warmBorder flex flex-col overflow-hidden">
             <div class="bg-slateDark text-white px-5 sm:px-7 py-4 flex items-center justify-between gap-3 shrink-0">
                 <div>
@@ -659,7 +1147,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
                                 <label for="clientChaletVillage" class="block text-xs font-bold text-slateDark mb-1">اسم القرية / المنتجع *</label>
-                                <input type="text" id="clientChaletVillage" required placeholder="مثال: الساحل - مراسي" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-warmBorder focus:border-bronze focus:outline-none text-xs font-semibold">
+                                <input type="text" id="clientChaletVillage" required placeholder="مثال: بورتو جولف مارينا" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-warmBorder focus:border-bronze focus:outline-none text-xs font-semibold">
                             </div>
                             <div>
                                 <label for="clientChaletArea" class="block text-xs font-bold text-slateDark mb-1">المساحة *</label>
@@ -672,9 +1160,8 @@
                             <div>
                                 <label for="clientChaletPackage" class="block text-xs font-bold text-slateDark mb-1">باقة التشطيب *</label>
                                 <select id="clientChaletPackage" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-warmBorder focus:border-bronze focus:outline-none text-xs font-bold">
-                                    <option value="الباقة الاقتصادية">الباقة الاقتصادية</option>
-                                    <option value="باقة سوبر لوكس" selected>باقة سوبر لوكس</option>
-                                    <option value="باقة VIP الفاخرة">باقة VIP الفاخرة</option>
+                                    <option value="باقة VIP" selected>باقة VIP</option>
+                                    <option value="باقة ULTRA VIP">باقة ULTRA VIP</option>
                                 </select>
                             </div>
                         </div>
@@ -698,7 +1185,7 @@
     </div>
 
     <!-- ==================== نافذة حجز معاينة مجانية ==================== -->
-    <div id="bookingModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slateDark/65 backdrop-blur-sm">
+    <div id="bookingModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slateDeep/70 backdrop-blur-sm">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-warmBorder relative max-h-[92vh] overflow-y-auto custom-scroll">
             <button id="closeBookingModalBtn" type="button" aria-label="إغلاق" class="absolute top-5 left-5 p-2 rounded-xl text-slateMid hover:bg-warmBg transition">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -740,21 +1227,20 @@
                         <div>
                             <label for="bookingPackageSelect" class="block text-xs font-bold text-slateDark mb-1">الباقة المختارة</label>
                             <select id="bookingPackageSelect" class="w-full px-3 py-2.5 rounded-xl bg-warmBg border border-warmBorder focus:border-bronze focus:bg-white focus:outline-none text-xs font-bold text-slateDark">
-                                <option value="standard">الباقة الاقتصادية</option>
-                                <option value="superlux">باقة سوبر لوكس</option>
-                                <option value="vip">باقة VIP الفاخرة</option>
+                                <option value="vip">باقة VIP (عرض لفترة محدودة)</option>
+                                <option value="ultravip">باقة ULTRA VIP (عرض لفترة محدودة)</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="flex items-center justify-between bg-bronzeSoft/80 border border-bronze/30 rounded-xl px-4 py-2.5">
                         <span class="text-xs font-bold text-slateMid">السعر المحدد للباقة:</span>
-                        <span id="bookingCalculatedPrice" class="text-sm font-extrabold text-bronzeDark">400,000 ج.م</span>
+                        <span id="bookingCalculatedPrice" class="text-sm font-extrabold text-bronzeDark">350,000 ج.م</span>
                     </div>
 
                     <div>
                         <label for="bookingVillage" class="block text-xs font-bold text-slateDark mb-1">اسم القرية / المنتجع *</label>
-                        <input type="text" id="bookingVillage" required placeholder="مثال: الساحل الشمالي - مراسي / العين السخنة" class="w-full px-4 py-2.5 rounded-xl bg-warmBg border border-warmBorder focus:border-bronze focus:bg-white focus:outline-none text-sm text-slateDark">
+                        <input type="text" id="bookingVillage" required placeholder="مثال: بورتو جولف مارينا - الساحل الشمالي" class="w-full px-4 py-2.5 rounded-xl bg-warmBg border border-warmBorder focus:border-bronze focus:bg-white focus:outline-none text-sm text-slateDark">
                     </div>
 
                     <div>
@@ -786,8 +1272,8 @@
         </div>
     </div>
 
-    <!-- ==================== القسم 4: لوحة تحكم الإدارة (Admin Management Panel) ==================== -->
-    <div id="adminOverlay" class="hidden fixed inset-0 z-50 bg-slateDark/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5">
+    <!-- ==================== لوحة تحكم الإدارة (Admin Management Panel) ==================== -->
+    <div id="adminOverlay" class="hidden fixed inset-0 z-50 bg-slateDeep/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5">
         <!-- 1. شاشة تسجيل دخول الإدارة -->
         <div id="adminLoginCard" class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-warmBorder relative">
             <button id="closeAdminLoginBtn" type="button" aria-label="إغلاق" class="absolute top-5 left-5 p-2 rounded-xl text-slateMid hover:bg-warmBg transition">
@@ -939,7 +1425,7 @@
                                     </div>
                                     <div>
                                         <label for="newUnitVillage" class="block text-xs font-bold text-slateDark mb-1.5">اسم القرية / المنتجع *</label>
-                                        <input type="text" id="newUnitVillage" required placeholder="مثال: الساحل الشمالي - لافيستا" class="w-full px-4 py-2.5 rounded-xl bg-warmBg border border-warmBorder focus:border-bronze focus:bg-white focus:outline-none text-sm font-semibold text-slateDark">
+                                        <input type="text" id="newUnitVillage" required placeholder="مثال: بورتو جولف مارينا" class="w-full px-4 py-2.5 rounded-xl bg-warmBg border border-warmBorder focus:border-bronze focus:bg-white focus:outline-none text-sm font-semibold text-slateDark">
                                     </div>
                                 </div>
 
@@ -955,9 +1441,8 @@
                                     <div>
                                         <label for="newUnitPackage" class="block text-xs font-bold text-slateDark mb-1.5">باقة التشطيب *</label>
                                         <select id="newUnitPackage" class="w-full px-4 py-2.5 rounded-xl bg-warmBg border border-warmBorder focus:border-bronze focus:bg-white focus:outline-none text-sm font-bold text-slateDark">
-                                            <option value="الباقة الاقتصادية">الباقة الاقتصادية</option>
-                                            <option value="باقة سوبر لوكس" selected>باقة سوبر لوكس</option>
-                                            <option value="باقة VIP الفاخرة">باقة VIP الفاخرة</option>
+                                            <option value="باقة VIP" selected>باقة VIP</option>
+                                            <option value="باقة ULTRA VIP">باقة ULTRA VIP</option>
                                         </select>
                                     </div>
                                 </div>
@@ -1013,9 +1498,8 @@
                                     <div>
                                         <label for="editUnitPackageSelect" class="block text-xs font-bold text-slateDark mb-1">الباقة</label>
                                         <select id="editUnitPackageSelect" class="w-full px-3 py-2 rounded-xl bg-warmBg border border-warmBorder focus:border-bronze focus:bg-white focus:outline-none text-xs font-bold text-slateDark">
-                                            <option value="الباقة الاقتصادية">الاقتصادية</option>
-                                            <option value="باقة سوبر لوكس">سوبر لوكس</option>
-                                            <option value="باقة VIP الفاخرة">VIP الفاخرة</option>
+                                            <option value="باقة VIP">باقة VIP</option>
+                                            <option value="باقة ULTRA VIP">باقة ULTRA VIP</option>
                                         </select>
                                     </div>
                                 </div>
@@ -1110,7 +1594,7 @@
     </div>
 
     <!-- ==================== نافذة تأكيد الحذف المخصصة ==================== -->
-    <div id="confirmModal" class="hidden fixed inset-0 z-[65] bg-slateDark/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="confirmModal" class="hidden fixed inset-0 z-[65] bg-slateDeep/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-warmBorder text-center">
             <div class="w-12 h-12 rounded-full bg-red-50 text-red-600 border border-red-200 flex items-center justify-center mx-auto mb-3">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1132,7 +1616,7 @@
         <span id="toastText">تم الحفظ بنجاح</span>
     </div>
 
-    <!-- ==================== منطق التطبيق + Firebase SDK v10.12.2 ==================== -->
+    <!-- ==================== منطق التطبيق + Firebase SDK v10.12.2 (دون أي تعديل على الربط) ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import {
@@ -1197,8 +1681,8 @@
                 area: 30,
                 title: 'شاليه 30 م²',
                 subtitle: 'استوديو / غرفة وصالة',
-                minPrice: 250000,
-                maxPrice: 340000,
+                minPrice: 195000,
+                maxPrice: 220000,
                 deliveryDays: '45 يوم'
             },
             {
@@ -1206,60 +1690,48 @@
                 title: 'شاليه 60 م²',
                 subtitle: 'غرفتين وريسبشن ومطبخ',
                 minPrice: 350000,
-                maxPrice: 450000,
+                maxPrice: 400000,
                 deliveryDays: '60 يوم'
             },
             {
                 area: 80,
                 title: 'شاليه 80 م²',
                 subtitle: 'غرفتين أو ثلاث وتراس واسع',
-                minPrice: 500000,
-                maxPrice: 650000,
+                minPrice: 470000,
+                maxPrice: 540000,
                 deliveryDays: '75 يوم'
             }
         ];
 
         const PACKAGES = [
             {
-                id: 'standard',
-                name: 'الباقة الاقتصادية',
-                badge: 'عملية واقتصادية',
-                pricesByArea: { 30: 250000, 60: 350000, 80: 500000 },
-                description: 'تشطيب عملي متكامل مناسب للشاليهات الساحلية بخامات معتمدة وعزل أساسي.',
-                features: [
-                    'تأسيس كهرباء وسباكة بأسلاك ومواسير معتمدة',
-                    'عزل رطوبة أساسي للحمام والمطبخ ضد الملوحة',
-                    'أرضيات سيراميك فرز أول للغرف والحمام والمطبخ',
-                    'دهانات بلاستيك قابلة للغسيل ومقاومة للرطوبة',
-                    'أبواب غرف جاهزة وإضاءة أساسية وتقفيل كهرباء كامل'
-                ]
-            },
-            {
-                id: 'superlux',
-                name: 'باقة سوبر لوكس',
-                badge: 'الأكثر طلباً',
-                pricesByArea: { 30: 295000, 60: 400000, 80: 575000 },
-                description: 'التوازن المثالي بين الفخامة والمتانة بعزل ساحلي مضاعف وخامات عالية الجودة.',
-                features: [
-                    'تأسيس سباكة ألماني وكهرباء السويدي بضمان معتمد',
-                    'عزل مائي وحراري مزدوج للحمامات والمطبخ',
-                    'بورسلين فرز أول للريسبشن وسيراميك فاخر للغرف والتراس',
-                    'أعمال جبس بورد وبيوت نور للريسبشن والغرف',
-                    'دهانات جوتن المقاومة للرطوبة وأبواب خشب قشرة أرو'
-                ]
-            },
-            {
                 id: 'vip',
-                name: 'باقة VIP الفاخرة',
-                badge: 'تشطيب فندقي',
-                pricesByArea: { 30: 340000, 60: 450000, 80: 650000 },
-                description: 'تصميم فندقي ساحلي 3D بأعلى مواصفات العزل والأخشاب المعالجة والإضاءة الحديثة.',
+                name: 'باقة VIP',
+                badge: 'عرض لفترة محدودة',
+                pricesByArea: { 30: 195000, 60: 350000, 80: 470000 },
+                description: 'تشطيب متكامل على المفتاح بأعلى خامات التأسيس والعزل والدهانات والأدوات الصحية المعتمدة.',
                 features: [
-                    'تصميم هندسي 3D متكامل وتأسيس تكييفات بالكامل',
-                    'أقوى نظام عزل رطوبة وملوحة مخصص للقرى الساحلية',
-                    'بورسلين مستورد أو HDF ألماني مقاوم للمياه والرطوبة',
-                    'أسقف جبس بورد مع إضاءة ليد بروفايل وماجنتيك تراك',
-                    'أبواب معالجة ضد الرطوبة وخلاطات وأطقم صحية مستوردة'
+                    'تأسيس سباكة وعزل: مواسير BR، صرف Kessel للمياه والتكييف والبلكونة، عزل حمام وتراس برقبة زجاجة ووجهين Sika 107',
+                    'تأسيس كهرباء: مواسير مصطفى محمود، كابلات سويدي معتمدة، لوحة وبرايز فينوس، قواطع ومفتاح سخان شنايدر، اسبوتات وليد بروفايل للريسبشن والغرف',
+                    'التكييفات: مواسير فريون جنوب أفريقي، كابلات كنترول سويدي 2*4+6*1، وعزل داخلي وخارجي Armaflex',
+                    'المحارة والدهان: طرطشة وتأكيس وتربيع بؤج، محارة وحجر جلخ، 2 وجه سيلر و3 معجون، ودهانات جوتن فينوماستك حسب اختيار العميل',
+                    'الجبس بورد والسيراميك: جبس بورد G-Board فلات كامل وجبس أخضر مضاد للرطوبة للحمام، وسيراميك كليوباترا ليزر كت 60×60',
+                    'التركيبات والتقفيل: مرحاض وحوض وخلاطات وإكسسوارات إيديال ستاندرد، أبواب غرفة وحمام قشرة أرو، وباب بلكونة ألوميتال PS'
+                ]
+            },
+            {
+                id: 'ultravip',
+                name: 'باقة ULTRA VIP',
+                badge: 'الأفخم • لفترة محدودة',
+                pricesByArea: { 30: 220000, 60: 400000, 80: 540000 },
+                description: 'تشطيب فندقي متكامل يشمل ماجنتيك ليد وساوند سيستم وبيوت نور ووحدات حوض HPL وجت بلان شاور.',
+                features: [
+                    'تأسيس سباكة وعزل: مواسير BR، صرف Kessel للمياه والتكييف والبلكونة، عزل حمام وتراس برقبة زجاجة ووجهين Sika 107',
+                    'كهرباء وسمارت: مواسير مصطفى محمود، كابلات سويدي، فينوس وشنايدر، ليد بروفايل + ماجنتيك ليد واسبوتات + ساوند سيستم (سماعتين)',
+                    'التكييفات: مواسير فريون جنوب أفريقي، كابلات كنترول سويدي 2*4+6*1، وعزل داخلي وخارجي Armaflex',
+                    'المحارة والدهان والجبس: تأكيس وتربيع بؤج، دهانات جوتن فينوماستك، جبس G-Board فلات كامل وبيت نور على الحوائط وجبس أخضر للحمام',
+                    'أدوات صحية فاخرة: مرحاض سن بيور أو ديورافيت، خلاطات إيديال ستاندرد، وحدة حوض HPL أو أكليريك مع حوض ديورافيت، جت بلان شاور (سلفر/رمادي/دهبي)، وخلاط مطبخ شيف بسماعة خارجية',
+                    'الأبواب والألوميتال: أبواب غرفة وحمام قشرة أرو حسب اختيار العميل + باب بلكونة ألوميتال PS كبير'
                 ]
             }
         ];
@@ -1269,9 +1741,9 @@
                 code: 'CH-101',
                 ownerName: 'م. أحمد محمود',
                 ownerEmail: '',
-                village: 'العين السخنة - قرية لافيستا 6',
+                village: 'بورتو جولف مارينا - الساحل الشمالي',
                 area: 30,
-                packageName: 'باقة سوبر لوكس',
+                packageName: 'باقة VIP',
                 notes: 'تسليم قبل موسم الصيف',
                 stages: [
                     { name: STAGE_NAMES[0], percent: 100 },
@@ -1294,7 +1766,7 @@
                 ownerEmail: '',
                 village: 'الساحل الشمالي - قرية مراسي',
                 area: 60,
-                packageName: 'باقة VIP الفاخرة',
+                packageName: 'باقة ULTRA VIP',
                 notes: 'تصميم فندقي بألوان هادئة',
                 stages: [
                     { name: STAGE_NAMES[0], percent: 100 },
@@ -1316,7 +1788,7 @@
                 ownerEmail: '',
                 village: 'الساحل الشمالي - قرية أمواج',
                 area: 80,
-                packageName: 'الباقة الاقتصادية',
+                packageName: 'باقة VIP',
                 notes: 'شاليه دور أرضي بحديقة',
                 stages: [
                     { name: STAGE_NAMES[0], percent: 100 },
@@ -1338,7 +1810,7 @@
            3. حالة التطبيق (State)
            ========================================================================= */
         let selectedArea = 60;
-        let selectedPackageId = 'superlux';
+        let selectedPackageId = 'vip';
 
         let chaletsMap = {};
         let requestsList = [];
@@ -1351,7 +1823,7 @@
         let pendingConfirmAction = null;
         let toastTimer = null;
 
-        let cloudState = 'connecting'; // 'connected' | 'error' | 'connecting'
+        let cloudState = 'connecting';
         let hasReceivedChaletsSnapshot = false;
         let unsubChalets = null;
         let unsubRequests = null;
@@ -1387,7 +1859,7 @@
         }
 
         function getPackageObj(pkgId) {
-            return PACKAGES.find(p => p.id === pkgId) || PACKAGES[1];
+            return PACKAGES.find(p => p.id === pkgId) || PACKAGES[0];
         }
 
         function getPackagePriceForArea(pkgId, area) {
@@ -1560,7 +2032,6 @@
                 document.getElementById('trackerLoading').classList.remove('hidden');
             }
 
-            // مهلة 6 ثوانٍ لمنع أي تحميل لا نهائي
             loadTimeoutHandle = setTimeout(() => {
                 if (!hasReceivedChaletsSnapshot) {
                     document.getElementById('trackerLoading').classList.add('hidden');
@@ -1571,7 +2042,6 @@
                 }
             }, 6000);
 
-            // فحص وزراعة البيانات التجريبية في حال كانت المجموعة فارغة عند أول تشغيل
             try {
                 const initialSnap = await getDocs(chaletsCol);
                 if (initialSnap.empty) {
@@ -1581,7 +2051,6 @@
                 console.error('Initial chalets check error:', err);
             }
 
-            // الاستماع اللحظي لمجموعة الشاليهات
             unsubChalets = onSnapshot(
                 chaletsCol,
                 (snapshot) => {
@@ -1614,7 +2083,6 @@
                 }
             );
 
-            // الاستماع اللحظي لطلبات المعاينة
             unsubRequests = onSnapshot(
                 requestsCol,
                 (snapshot) => {
@@ -1757,7 +2225,7 @@
                         </div>
                     </div>
 
-                    <ul class="mt-4 pt-3.5 border-t border-warmBorder grid grid-cols-1 sm:grid-cols-2 gap-2 pr-0 sm:pr-8">
+                    <ul class="mt-4 pt-3.5 border-t border-warmBorder grid grid-cols-1 gap-2.5 pr-0 sm:pr-8">
                         ${pkg.features.map(feat => `
                             <li class="flex items-start gap-2 text-xs font-semibold text-slateMid/90">
                                 <span class="w-1.5 h-1.5 rounded-full bg-bronze shrink-0 mt-1.5"></span>
@@ -1870,7 +2338,7 @@
             const circle = document.getElementById('overallProgressCircle');
             circle.style.strokeDasharray = `${circumference}`;
             circle.style.strokeDashoffset = `${offset}`;
-            circle.style.stroke = overallPct >= 100 ? '#10B981' : '#B88B58';
+            circle.style.stroke = overallPct >= 100 ? '#10B981' : '#C89B54';
 
             document.getElementById('overallPercentText').textContent = `${overallPct}%`;
             document.getElementById('overallSummaryNote').textContent = statusInfo.note;
@@ -1881,7 +2349,7 @@
             stages.forEach((stage, idx) => {
                 const stBadge = getStageBadge(stage.percent);
                 const item = document.createElement('div');
-                item.className = 'p-4 rounded-2xl border border-warmBorder bg-warmBg/50';
+                item.className = 'p-4 rounded-2xl border border-warmBorder bg-warmBg/60';
                 item.innerHTML = `
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                         <div class="flex items-center gap-2.5">
@@ -2152,7 +2620,7 @@
                     document.getElementById('clientChaletOwnerName').value = u.ownerName || getCurrentUserDisplayName();
                     document.getElementById('clientChaletVillage').value = u.village || '';
                     document.getElementById('clientChaletArea').value = String(u.area || 60);
-                    document.getElementById('clientChaletPackage').value = u.packageName || 'باقة سوبر لوكس';
+                    document.getElementById('clientChaletPackage').value = u.packageName || 'باقة VIP';
                     document.getElementById('clientChaletNotes').value = u.notes || '';
                     document.getElementById('clientChaletForm').classList.remove('hidden');
                 });
@@ -2440,7 +2908,7 @@
             document.getElementById('editUnitEmailInput').value = unit.ownerEmail || '';
             document.getElementById('editUnitVillageInput').value = unit.village || '';
             document.getElementById('editUnitAreaSelect').value = String(unit.area || 60);
-            document.getElementById('editUnitPackageSelect').value = unit.packageName || 'باقة سوبر لوكس';
+            document.getElementById('editUnitPackageSelect').value = unit.packageName || 'باقة VIP';
             document.getElementById('adminNewUpdateNote').value = '';
 
             const slidersContainer = document.getElementById('adminStageSliders');
@@ -2692,7 +3160,7 @@
                             ownerEmail: (inq.clientEmail || '').toLowerCase(),
                             village: inq.village || 'قيد التحديد',
                             area: Number(inq.area) || 60,
-                            packageName: inq.packageName || 'باقة سوبر لوكس',
+                            packageName: inq.packageName || 'باقة VIP',
                             notes: inq.notes || '',
                             stages: STAGE_NAMES.map(name => ({ name, percent: 0 })),
                             updates: [{ date: formatArabicDate(Date.now()), text: 'تم التعاقد وفتح ملف الشاليه للبدء في أعمال التشطيب.' }],
@@ -2735,7 +3203,6 @@
            12. ربط الأحداث وتشغيل التطبيق فوراً
            ========================================================================= */
         function bindEvents() {
-            // قائمة الموبايل
             const mobileMenu = document.getElementById('mobileMenu');
             document.getElementById('mobileMenuBtn').addEventListener('click', () => {
                 mobileMenu.classList.toggle('hidden');
@@ -2748,10 +3215,8 @@
                 openBookingModal();
             });
 
-            // إعادة محاولة الاتصال بـ Firestore
             document.getElementById('retryFirestoreBtn').addEventListener('click', startCloudSync);
 
-            // حساب العميل وبوابة شاليهاتي
             document.getElementById('openClientAuthBtn').addEventListener('click', () => openClientAuthModal('login'));
             document.getElementById('closeClientAuthBtn').addEventListener('click', closeClientAuthModal);
             document.getElementById('authTabLoginBtn').addEventListener('click', () => switchClientAuthTab('login'));
@@ -2781,7 +3246,6 @@
             });
             document.getElementById('clientChaletForm').addEventListener('submit', handleClientSaveChalet);
 
-            // نافذة الحجز
             document.getElementById('bookingAreaSelect').addEventListener('change', updateBookingModalPrice);
             document.getElementById('bookingPackageSelect').addEventListener('change', updateBookingModalPrice);
             document.getElementById('calcBookBtn').addEventListener('click', openBookingModal);
@@ -2792,13 +3256,11 @@
                 if (e.target.id === 'bookingModal') closeBookingModal();
             });
 
-            // البحث عن الشاليه
             document.getElementById('unitSearchForm').addEventListener('submit', (e) => {
                 e.preventDefault();
                 selectUnitForClient(document.getElementById('unitCodeInput').value);
             });
 
-            // لوحة الإدارة
             document.getElementById('openAdminBtn').addEventListener('click', openAdminOverlay);
             document.getElementById('closeAdminLoginBtn').addEventListener('click', closeAdminOverlay);
             document.getElementById('closeAdminPanelBtn').addEventListener('click', closeAdminOverlay);
@@ -2860,7 +3322,6 @@
             document.getElementById('deleteSelectedUnitBtn').addEventListener('click', confirmDeleteSelectedUnit);
             document.getElementById('reseedDemoBtn').addEventListener('click', () => seedDemoChalets(true));
 
-            // نافذة التأكيد المخصصة
             document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirmModal);
             document.getElementById('confirmOkBtn').addEventListener('click', async () => {
                 const action = pendingConfirmAction;
@@ -2869,7 +3330,6 @@
             });
         }
 
-        // التشغيل الفوري
         document.addEventListener('DOMContentLoaded', () => {
             renderChaletAreas();
             renderPackages();
