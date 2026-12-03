@@ -795,9 +795,9 @@
                                     poster="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80"
                                     class="w-full h-full object-cover"
                                 >
+                                    <source src="before.mp4" type="video/mp4">
                                     <source src="before.mov" type="video/quicktime">
                                     <source src="before.mov" type="video/mp4">
-                                    <source src="before.mp4" type="video/mp4">
                                 </video>
                             </div>
 
@@ -828,9 +828,9 @@
                                     poster="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"
                                     class="w-full h-full object-cover"
                                 >
+                                    <source src="after.mp4" type="video/mp4">
                                     <source src="after.mov" type="video/quicktime">
                                     <source src="after.mov" type="video/mp4">
-                                    <source src="after.mp4" type="video/mp4">
                                 </video>
                             </div>
 
@@ -1075,7 +1075,14 @@
                                     </div>
 
                                     <!-- شاشة عرض الكاميرا -->
-                                    <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-black aspect-[4/3]">
+                                    <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-slateDeep aspect-[4/3]">
+                                        <img
+                                            id="liveSiteCamFallbackImg"
+                                            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80"
+                                            alt="بث كاميرا الموقع"
+                                            class="hidden w-full h-full object-cover"
+                                        >
+
                                         <video
                                             id="liveSiteCamVideo"
                                             autoplay
@@ -1086,9 +1093,8 @@
                                             poster="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80"
                                             class="w-full h-full object-cover"
                                         >
-                                            <source src="before.mov" type="video/quicktime">
-                                            <source src="before.mov" type="video/mp4">
                                             <source src="before.mp4" type="video/mp4">
+                                            <source src="before.mov" type="video/quicktime">
                                         </video>
 
                                         <iframe
@@ -1100,10 +1106,20 @@
                                         ></iframe>
 
                                         <!-- شريط بيانات الكاميرا العلوي (OSD) -->
-                                        <div class="pointer-events-none absolute top-2.5 right-2.5 left-2.5 flex items-center justify-between gap-2 text-[10px] font-mono bg-black/60 backdrop-blur-sm px-2.5 py-1 rounded-lg text-white/90">
+                                        <div class="pointer-events-none absolute top-2.5 right-2.5 left-2.5 flex items-center justify-between gap-2 text-[10px] font-mono bg-black/65 backdrop-blur-sm px-2.5 py-1 rounded-lg text-white/95">
                                             <span id="liveCamAngleLabel">CAM-01 • الريسبشن</span>
                                             <span id="liveCamClock" dir="ltr">00:00:00</span>
                                         </div>
+
+                                        <!-- زر تشغيل كاميرا الجهاز لايف للعرض المباشر -->
+                                        <button
+                                            id="toggleDeviceWebcamBtn"
+                                            type="button"
+                                            class="absolute bottom-2.5 left-2.5 px-2.5 py-1.5 rounded-lg bg-slateDeep/85 hover:bg-bronze hover:text-slateDeep text-white text-[11px] font-extrabold border border-white/25 backdrop-blur-sm transition flex items-center gap-1.5 shadow"
+                                        >
+                                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                            <span id="toggleDeviceWebcamText">بث حي بكاميرا الجهاز</span>
+                                        </button>
                                     </div>
 
                                     <!-- أزرار تبديل زوايا الكاميرا -->
@@ -3351,11 +3367,98 @@
             document.getElementById('fpRoomLinkedStage').textContent = `${linkedStage.name} (${linkedStage.percent}%)`;
         }
 
+        let activeDeviceWebcamStream = null;
+
+        function stopDeviceWebcam() {
+            if (activeDeviceWebcamStream) {
+                activeDeviceWebcamStream.getTracks().forEach(t => t.stop());
+                activeDeviceWebcamStream = null;
+            }
+            const videoEl = document.getElementById('liveSiteCamVideo');
+            if (videoEl) videoEl.srcObject = null;
+            const btnText = document.getElementById('toggleDeviceWebcamText');
+            if (btnText) btnText.textContent = 'بث حي بكاميرا الجهاز';
+        }
+
+        async function toggleDeviceWebcam() {
+            const videoEl = document.getElementById('liveSiteCamVideo');
+            const fallbackImg = document.getElementById('liveSiteCamFallbackImg');
+            const iframeEl = document.getElementById('liveSiteCamIframe');
+            const btnText = document.getElementById('toggleDeviceWebcamText');
+
+            if (activeDeviceWebcamStream) {
+                stopDeviceWebcam();
+                const unit = chaletsMap[activeUnitCode];
+                if (unit) renderLiveCameraFeed(unit);
+                showToast('تم إيقاف بث كاميرا الجهاز والعودة لكاميرا الشاليه');
+                return;
+            }
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showToast('المتصفح لا يدعم فتح الكاميرا المباشرة هنا', 'error');
+                return;
+            }
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                activeDeviceWebcamStream = stream;
+                iframeEl.classList.add('hidden');
+                fallbackImg.classList.add('hidden');
+                videoEl.classList.remove('hidden');
+                videoEl.removeAttribute('src');
+                videoEl.removeAttribute('data-active-src');
+                videoEl.srcObject = stream;
+                await videoEl.play();
+                btnText.textContent = 'إيقاف كاميرا الجهاز';
+                document.getElementById('liveCamAngleLabel').textContent = `${activeUnitCode} • LIVE DEVICE CAM`;
+                showToast('تم تشغيل البث الحي من كاميرا جهازك بنجاح');
+            } catch (err) {
+                console.error('Webcam error:', err);
+                showToast('يرجى السماح بإذن الكاميرا في المتصفح لتشغيل البث الحي', 'error');
+            }
+        }
+
+        function playVideoWithFallbackChain(videoEl, fallbackImgEl, candidates, fallbackPhotoUrl) {
+            fallbackImgEl.classList.add('hidden');
+            videoEl.classList.remove('hidden');
+            videoEl.poster = fallbackPhotoUrl;
+
+            let attempt = 0;
+            const tryNext = () => {
+                if (attempt >= candidates.length) {
+                    videoEl.classList.add('hidden');
+                    fallbackImgEl.src = fallbackPhotoUrl;
+                    fallbackImgEl.classList.remove('hidden');
+                    return;
+                }
+                const srcCandidate = candidates[attempt++];
+                videoEl.onerror = tryNext;
+                videoEl.src = srcCandidate;
+                videoEl.load();
+                videoEl.play().catch(() => {});
+            };
+            tryNext();
+        }
+
         function renderLiveCameraFeed(unit) {
+            if (activeDeviceWebcamStream) return;
+
             const camAngles = [
-                { label: 'CAM-01 • الريسبشن والصالة', fallbackVideo: 'before.mov' },
-                { label: 'CAM-02 • التراس وإطلالة الجولف', fallbackVideo: 'after.mov' },
-                { label: 'CAM-03 • المطبخ والحمام', fallbackVideo: 'after.mov' }
+                {
+                    label: 'CAM-01 • الريسبشن والصالة',
+                    sources: ['before.mp4', 'before.mov'],
+                    fallbackImg: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80'
+                },
+                {
+                    label: 'CAM-02 • التراس وإطلالة الجولف',
+                    sources: ['after.mp4', 'after.mov'],
+                    fallbackImg: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80'
+                },
+                {
+                    label: 'CAM-03 • المطبخ والحمام',
+                    sources: ['after.mp4', 'after.mov'],
+                    fallbackImg: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80'
+                }
             ];
             const currentAngle = camAngles[activeCamAngleIdx] || camAngles[0];
             const customStreams = Array.isArray(unit.cameraStreams) ? unit.cameraStreams : [];
@@ -3364,6 +3467,7 @@
 
             const statusBadge = document.getElementById('liveCamStatusBadge');
             const videoEl = document.getElementById('liveSiteCamVideo');
+            const fallbackImgEl = document.getElementById('liveSiteCamFallbackImg');
             const iframeEl = document.getElementById('liveSiteCamIframe');
 
             document.getElementById('liveCamAngleLabel').textContent = `${unit.code} • ${currentAngle.label}`;
@@ -3381,6 +3485,7 @@
                 statusBadge.innerHTML = '<span>الكاميرا متوقفة مؤقتاً</span>';
                 videoEl.pause();
                 videoEl.classList.add('hidden');
+                fallbackImgEl.classList.add('hidden');
                 iframeEl.classList.add('hidden');
             } else {
                 statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-600 text-white text-[11px] font-black shadow';
@@ -3390,18 +3495,17 @@
                 if (embedUrl && (embedUrl.includes('youtube.com/embed') || (!embedUrl.endsWith('.mp4') && !embedUrl.endsWith('.mov')))) {
                     videoEl.pause();
                     videoEl.classList.add('hidden');
+                    fallbackImgEl.classList.add('hidden');
                     iframeEl.src = embedUrl;
                     iframeEl.classList.remove('hidden');
                 } else {
                     iframeEl.classList.add('hidden');
                     iframeEl.src = '';
-                    videoEl.classList.remove('hidden');
-                    const targetSrc = embedUrl || currentAngle.fallbackVideo;
-                    if (!videoEl.getAttribute('data-active-src') || videoEl.getAttribute('data-active-src') !== targetSrc) {
-                        videoEl.setAttribute('data-active-src', targetSrc);
-                        videoEl.src = targetSrc;
-                        videoEl.load();
-                        videoEl.play().catch(() => {});
+                    const candidates = embedUrl ? [embedUrl, ...currentAngle.sources] : currentAngle.sources;
+                    const chainKey = `${unit.code}-${activeCamAngleIdx}-${candidates.join('|')}`;
+                    if (videoEl.getAttribute('data-chain-key') !== chainKey) {
+                        videoEl.setAttribute('data-chain-key', chainKey);
+                        playVideoWithFallbackChain(videoEl, fallbackImgEl, candidates, currentAngle.fallbackImg);
                     }
                 }
             }
@@ -4454,8 +4558,11 @@
                 });
             });
 
+            document.getElementById('toggleDeviceWebcamBtn').addEventListener('click', toggleDeviceWebcam);
+
             document.querySelectorAll('.cam-angle-btn').forEach((btn) => {
                 btn.addEventListener('click', () => {
+                    if (activeDeviceWebcamStream) stopDeviceWebcam();
                     activeCamAngleIdx = Number(btn.getAttribute('data-cam-idx')) || 0;
                     const unit = chaletsMap[activeUnitCode];
                     if (unit) renderLiveCameraFeed(unit);
